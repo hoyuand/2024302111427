@@ -1,0 +1,46 @@
+{
+  "repro_unthrottled_cap": {
+    "bread_panic": [
+      "8000315c:\t5aa020ef          \tjal\t80005706 <panic>"
+    ],
+    "addr2line": [
+      {
+        "addr": "0x8000315c",
+        "src": "bget\n/home/ubuntu/lab7_work/f11_exp/repro_unthrottled_cap/code/kernel/bio.c:47\nbread\n/home/ubuntu/lab7_work/f11_exp/repro_unthrottled_cap/code/kernel/bio.c:60"
+      }
+    ]
+  },
+  "repro_dup_bpin": {
+    "bread_panic": [
+      "8000315c:\t5b8020ef          \tjal\t80005714 <panic>"
+    ],
+    "addr2line": [
+      {
+        "addr": "0x8000315c",
+        "src": "bget\n/home/ubuntu/lab7_work/f11_exp/repro_dup_bpin/code/kernel/bio.c:47\nbread\n/home/ubuntu/lab7_work/f11_exp/repro_dup_bpin/code/kernel/bio.c:60"
+      }
+    ]
+  },
+  "stable_probed": {
+    "bread_panic": [
+      "8000315c:\t5a4020ef          \tjal\t80005700 <panic>"
+    ],
+    "addr2line": [
+      {
+        "addr": "0x8000315c",
+        "src": "bget\n/home/ubuntu/lab7_work/f11_exp/stable_probed/code/kernel/bio.c:47\nbread\n/home/ubuntu/lab7_work/f11_exp/stable_probed/code/kernel/bio.c:60"
+      }
+    ]
+  },
+  "pressure_restored": {
+    "bread_panic": [
+      "8000315c:\t5a4020ef          \tjal\t80005700 <panic>"
+    ],
+    "addr2line": [
+      {
+        "addr": "0x8000315c",
+        "src": "bget\n/home/ubuntu/lab7_work/f11_exp/pressure_restored/code/kernel/bio.c:47\nbread\n/home/ubuntu/lab7_work/f11_exp/pressure_restored/code/kernel/bio.c:60"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+test_each_lab_has_one_indexed_chinese_report (test_doc_structure.DocumentationStructureTest.test_each_lab_has_one_indexed_chinese_report) ... ok
+test_doc_structure_is_complete (test_lab0_artifacts.Lab0ArtifactsTest.test_doc_structure_is_complete) ... ok
+test_each_diagram_has_three_personal_notes (test_lab0_artifacts.Lab0ArtifactsTest.test_each_diagram_has_three_personal_notes) ... ok
+test_lab0_diagrams_are_monochrome (test_lab0_artifacts.Lab0ArtifactsTest.test_lab0_diagrams_are_monochrome) ... ok
+test_lab1_mermaid_source_is_monochrome (test_lab0_artifacts.Lab0ArtifactsTest.test_lab1_mermaid_source_is_monochrome) ... ok
+test_personal_baseline_is_present_and_unchanged_shape (test_lab0_artifacts.Lab0ArtifactsTest.test_personal_baseline_is_present_and_unchanged_shape) ... ok
+test_required_diagrams_cover_acceptance_terms (test_lab0_artifacts.Lab0ArtifactsTest.test_required_diagrams_cover_acceptance_terms) ... ok
+test_boundary_cases_are_emitted_by_main (test_lab1_artifacts.Lab1ArtifactsTest.test_boundary_cases_are_emitted_by_main) ... ok
+test_expected_banner_shape_and_checksum (test_lab1_artifacts.Lab1ArtifactsTest.test_expected_banner_shape_and_checksum) ... ok
+test_startup_invariants_are_present (test_lab1_artifacts.Lab1ArtifactsTest.test_startup_invariants_are_present) ... ok
+test_acceptance_assets_cover_real_results (test_lab2_artifacts.Lab2ArtifactsTest.test_acceptance_assets_cover_real_results) ... ok
+test_course_gifts_are_byte_exact (test_lab2_artifacts.Lab2ArtifactsTest.test_course_gifts_are_byte_exact) ... ok
+test_personalized_trap_and_syscall_contracts (test_lab2_artifacts.Lab2ArtifactsTest.test_personalized_trap_and_syscall_contracts) ... ok
+test_lab3_acceptance_tree_and_requirements (test_lab3_artifacts.Lab3ArtifactsTest.test_lab3_acceptance_tree_and_requirements) ... ok
+test_lab3_interfaces_and_personal_parameters (test_lab3_artifacts.Lab3ArtifactsTest.test_lab3_interfaces_and_personal_parameters) ... ok
+test_course_gifts_are_byte_exact (test_lab4_artifacts.Lab4ArtifactsTest.test_course_gifts_are_byte_exact) ... ok
+test_lab4_report_contract_is_explicit (test_lab4_artifacts.Lab4ArtifactsTest.test_lab4_report_contract_is_explicit) ... ok
+test_lab4_user_tests_and_interfaces_are_present (test_lab4_artifacts.Lab4ArtifactsTest.test_lab4_user_tests_and_interfaces_are_present) ... ok
+test_delivery_markdown_local_links_resolve (test_lab5_artifacts.Lab5ArtifactsTest.test_delivery_markdown_local_links_resolve) ... ok
+test_latest_course_files_are_byte_exact (test_lab5_artifacts.Lab5ArtifactsTest.test_latest_course_files_are_byte_exact) ... ok
+test_personal_parameters_match_student_id (test_lab5_artifacts.Lab5ArtifactsTest.test_personal_parameters_match_student_id) ... ok
+test_course_files (test_lab6_artifacts.Lab6ArtifactsTest.test_course_files) ... ok
+test_delivery_links (test_lab6_artifacts.Lab6ArtifactsTest.test_delivery_links) ... ok
+test_parameters (test_lab6_artifacts.Lab6ArtifactsTest.test_parameters) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.054s
+
+OK

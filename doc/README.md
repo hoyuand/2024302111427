@@ -21,3 +21,5 @@
 查看顺序：先看该 Lab 的 README 了解文件位置，再阅读唯一主报告；PNG 图和真实终端截图已嵌入报告，源图文件留在 `images/` 供复查和修改。
 
 Lab6：[索引](lab6/README.md)与[中文主报告](lab6/docs/lab6-experiment-report.md)。
+
+Lab7：[索引与双交付物](lab7/README.md)、[期末综合实验报告（Markdown）](lab7/docs/lab7-experiment-report.md)、[正式 PDF](lab7/2024302111427-杜浩源-操作系统实践期末综合实验报告.pdf) 与 [纯源码归档 ZIP](lab7/lab1-6-2024302111427.zip)。

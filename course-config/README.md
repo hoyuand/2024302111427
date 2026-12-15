@@ -20,3 +20,5 @@
 * `lab5-sources.sha256`、`lab5-course-files.sha256`：输入附件及原样合入预置文件的SHA-256。
 
 Lab6：[设计笔记](lab6-design-notes.md)、[V3对照](lab6-v3-requirements.md)、输入及接口SHA256清单。
+
+Lab7：[V5 与 F11 要求对照](lab7-v5-requirements.md)（交付入口位于 [`doc/lab7/`](../doc/lab7/README.md)）。

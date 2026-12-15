@@ -1,0 +1,609 @@
+=== code/kernel/course_sid.h (23 lines) ===
+  L3: #define COURSE_SID_H
+  L5: #define COURSE_SID 2024302111427
+  L7: #define LAB1_BANNER_PROTOCOL 2  /* 0=明文+换行 1=每字节后'.' 2=整段后回显校验和 */
+  L8: #define LAB1_STACK_KB 12  /* 内核栈大小(KB) */
+  L9: #define LAB2_TICK 3  /* 时间片 tick */
+  L10: #define LAB2_BUF_SEMANTICS 1  /* 0=行缓冲 1=字符流 */
+  L11: #define LAB2_BUF_SIZE 128  /* 输入缓冲区字节 */
+  L12: #define LAB3_ALLOC_ORDER 2  /* 0=升序 1=降序 2=中点 */
+  L13: #define LAB3_GUARD_PAGES 2  /* 每进程 guard 页数 */
+  L14: #define LAB3_MEMCAP_DELTA 3  /* 内存上限 = 总页数 − 本值 */
+  L15: #define LAB4_POLICY_ID 7  /* 分配表随 lab4 增量包发放(0=MLFQ 1=彩票 2=步长 3=优先级…) */
+  L16: #define LAB5_REFCNT_SCHEME 2  /* 0=PTE保留位 1=全局数组 2=页表扫描 */
+  L17: #define LAB5_COW_BUDGET 195  /* 缺页复制预算(次) */
+  L18: #define LAB5_KILL_SEMANTICS 1  /* 0=立即不复制 1=完成当前复制 */
+  L19: #define LAB6_REPLACE_POLICY 3  /* 0=LRU 1=FIFO 2=CLOCK 3=LFU */
+  L20: #define LAB6_BUF_SLOTS 11  /* 缓存槽位数 */
+  L21: #define LAB6_LOG_BLOCKS 27  /* 日志块数 */
+=== code/kernel/param.h (14 lines) ===
+  L1: #define NPROC       64                // maximum number of processes
+  L2: #define NCPU        8                 // maximum number of CPUs
+  L3: #define NOFILE      16                // open files per process
+  L4: #define NFILE       100               // open files per system
+  L5: #define NINODE      50                // maximum number of active i-nodes
+  L6: #define NDEV        10                // maximum major device number
+  L7: #define ROOTDEV     1                 // device number of file system root disk
+  L8: #define MAXARG      32                // max exec arguments
+  L9: #define MAXOPBLOCKS 10                // max # of blocks any FS op writes
+  L10: #define LOGBLOCKS   (MAXOPBLOCKS * 3) // max data blocks in on-disk log
+  L11: #define NBUF        (MAXOPBLOCKS * 3) // size of disk block cache
+  L12: #define FSSIZE      2000              // size of file system in blocks
+  L13: #define MAXPATH     128               // maximum file path name
+  L14: #define USERSTACK   1                 // user stack pages
+=== code/kernel/entry.S (211 lines) ===
+  L16:         li      t0, (LAB1_STACK_KB * 1024)
+  L43:         li      t3, (LAB2_TICK * 1000000)
+=== code/kernel/start.c (54 lines) ===
+  L7: extern void uservec(void);
+  L8: extern void main(void);
+  L9: extern void m_trap_vector(void);
+  L12: __attribute__((aligned(4096))) uchar bootstack[LAB1_STACK_KB * 1024];
+  L13: __attribute__((aligned(16))) uint64 machine_scratch[4];
+  L16: start(void)
+  L36:       *(volatile uint64 *)(CLINT_BASE + 0xbff8) + LAB2_TICK * 1000000ULL;
+=== code/kernel/main.c (53 lines) ===
+  L13: extern void printf(const char *fmt, ...);
+  L14: extern void consoleinit(void);
+  L15: extern void console_checksum_begin(void);
+  L16: extern uint32 console_checksum_end(void);
+  L17: extern void kvminit(void);
+  L18: extern void kvminithart(void);
+  L21: main(void)
+  L32:   printf("OSLAB1 sid=%ld mod97=%x\n", (int64)COURSE_SID,
+=== code/kernel/console.c (185 lines) ===
+  L9: #define UART_RHR 0
+  L10: #define UART_THR 0
+  L11: #define UART_IER 1
+  L12: #define UART_FCR 2
+  L13: #define UART_LCR 3
+  L14: #define UART_LSR 5
+  L15: #define UART_LSR_THRE 0x20
+  L16: #define UART_LSR_DATA 0x01
+  L18: #define UART_THROTTLE_PERIOD (16 + (COURSE_SID % 16))
+  L19: #define UART_THROTTLE_NOPS   (1 + (COURSE_SID % 8))
+  L21: static volatile uint32 tx_count;
+  L22: static volatile uint32 checksum_enabled;
+  L23: static volatile uint32 checksum_value;
+  L24: static char input_buf[LAB2_BUF_SIZE];
+  L25: static uint input_r;
+  L26: static uint input_w;
+  L27: static uint input_count;
+  L28: static uint input_lines;
+  L29: static spinlock_t input_lock;
+  L31: static inline volatile uchar *
+  L32: uart_reg(uint32 offset)
+  L38: uartinit(void)
+  L42:   *uart_reg(UART_LCR) = 0x80;       /* DLAB=1 */
+  L45:   *uart_reg(UART_LCR) = 0x03;       /* DLAB=0, 8N1 */
+  L54: consoleinit(void)
+  L60: uart_enable_interrupts(void)
+  L66: static void
+  L67: uart_throttle(void)
+  L75: uartputc_sync(int c)
+  L93: consputc(int c)
+  L101: console_raw_putc(int c)
+  L107: console_raw_puts(const char *s)
+  L114: console_checksum_begin(void)
+  L120: uint32
+  L121: console_checksum_end(void)
+  L128: consoleintr(void)
+  L136:     if (input_count == LAB2_BUF_SIZE) {
+  L140:       input_r = (input_r + 1) % LAB2_BUF_SIZE;
+  L144:     input_w = (input_w + 1) % LAB2_BUF_SIZE;
+  L155: console_input_available(void)
+  L157:   if (LAB2_BUF_SEMANTICS == 0)
+  L163: console_read(char *dst, int n)
+  L174:     input_r = (input_r + 1) % LAB2_BUF_SIZE;
+=== code/kernel/trap.c (210 lines) ===
+  L11: #define SCAUSE_INTERRUPT (1ULL << 63)
+  L12: #define SCAUSE_STIMER    5
+  L13: #define SCAUSE_SSOFT     1
+  L14: #define SCAUSE_SEXT      9
+  L15: #define TIMER_QUANTUM    1000000ULL
+  L16: #define CLINT_MTIME      (CLINT_BASE + 0xbff8)
+  L17: #define CLINT_MTIMECMP0  (CLINT_BASE + 0x4000)
+  L19: extern void kernel_trap_vector(void);
+  L20: extern void uservec(void);
+  L21: extern void userret(uint64);
+  L22: extern void trampoline(void);
+  L23: extern uint64 syscall_dispatch(struct trapframe *tf);
+  L25: static volatile uint64 ticks;
+  L27: #define SSTATUS_SUM (1L << 18)
+  L29: static uint64
+  L30: trampoline_address(uint64 symbol)
+  L35: static void
+  L36: plicinit(void)
+  L49: static void
+  L50: timerinit(void)
+  L54:       *(volatile uint64 *)CLINT_MTIME + LAB2_TICK * TIMER_QUANTUM;
+  L58: static int
+  L59: devintr(uint64 cause)
+  L78:         *(volatile uint64 *)CLINT_MTIME + LAB2_TICK * TIMER_QUANTUM;
+  L95: trapinit(void)
+  L107: trap_enable_user(void)
+  L122: trap_wait_begin(void)
+  L129: trap_wait_end(void)
+  L137: usertrap(void)
+  L160: #if LAB5_KILL_SEMANTICS == 0
+  L179: kerneltrap(void *frame)
+  L189: usertrapret(void)
+  L207: usertrap_return(void)
+=== code/kernel/trampoline.S (160 lines) ===
+=== code/kernel/vm.c (439 lines) ===
+  L8: extern void printf(const char *fmt, ...);
+  L10: extern void trampoline(void);
+  L12: static pagetable_t kernel_pagetable;
+  L13: static uint64 kernel_satp;
+  L14: static int map_track_active;
+  L15: #define MAP_TRACK_MAX 1024
+  L16: static pagetable_t map_new_pages[MAP_TRACK_MAX];
+  L17: static pte_t *map_parent_slots[MAP_TRACK_MAX];
+  L18: static uint map_new_count;
+  L21: walk(pagetable_t pagetable, uint64 va, int alloc)
+  L57: vm_walk(pagetable_t pagetable, uint64 va, int alloc)
+  L62: static int
+  L63: mappages(pagetable_t pagetable, uint64 va, uint64 size, uint64 pa, int perm)
+  L105: static void
+  L106: rollback_map_transaction(void)
+  L116: static void
+  L117: freewalk(pagetable_t pagetable, int free_leaves)
+  L135: static void
+  L136: unmap_one(pagetable_t pt, uint64 va, int freepa)
+  L149: kvminit(void)
+  L170: kvminithart(void)
+  L178: uint64
+  L179: kvmsatp(void)
+  L185: uvmcreate(struct proc *p)
+  L201: uvmmap(pagetable_t pagetable, uint64 va, uint64 pa, uint64 size, int perm)
+  L208: uint64
+  L209: walkaddr(pagetable_t pagetable, uint64 va, int write)
+  L224: copyin(pagetable_t pagetable, void *dst, uint64 srcva, uint64 len)
+  L245: copyout(pagetable_t pagetable, uint64 dstva, const void *src, uint64 len)
+  L266: uvmalloc(pagetable_t pagetable, uint64 oldsz, uint64 newsz, int perm)
+  L268:   if (newsz < oldsz || newsz > TRAPFRAME - LAB3_GUARD_PAGES * PGSIZE)
+  L295: uint64
+  L296: uvmdealloc(pagetable_t pagetable, uint64 oldsz, uint64 newsz)
+  L307: uvmcopy(pagetable_t old, pagetable_t new, uint64 sz)
+  L316: #if LAB5_REFCNT_SCHEME == 0
+  L334: static spinlock_t cow_lock;
+  L337: cow_alloc(pagetable_t pagetable, uint64 va)
+  L357:     if (current_proc && ++current_proc->cow_copies == LAB5_COW_BUDGET)
+  L358:       printf("[cow] pid=%d reached LAB5_COW_BUDGET=%d, downgrade: continue copying\n",
+  L359:              current_proc->pid, LAB5_COW_BUDGET);
+  L371: uvm_check_range(pagetable_t pt, uint64 va, uint64 len, int want)
+  L389: copyinstr(pagetable_t pt, char *dst, uint64 va, uint64 max)
+  L399: uvmfree(pagetable_t pagetable, uint64 sz)
+  L408: static void
+  L409: dump_level(pagetable_t pt, int level, uint64 base)
+  L434: dump_pagetable(pagetable_t pagetable)
+=== code/kernel/kalloc.c (140 lines) ===
+  L10: extern void printf(const char *, ...);
+  L11: #define TOTAL_PAGES ((PHYSTOP - KERNBASE) / PGSIZE)
+  L12: #define BIT_BYTES ((TOTAL_PAGES + 7) / 8)
+  L13: static struct {
+  L22: static void fail(const char *msg) __attribute__((noreturn));
+  L23: static void fail(const char *msg)
+  L28: static uint index(uint64 pa)
+  L34: static int bit_get(uint i) { return (kmem.bits[i >> 3] >> (i & 7)) & 1; }
+  L35: static void bit_set(uint i, int v)
+  L40: void kinit(void)
+  L43:   kmem.end = PHYSTOP - (uint64)LAB3_MEMCAP_DELTA * PGSIZE;
+  L50: void *kalloc(void)
+  L55: #if LAB3_ALLOC_ORDER == 1
+  L58: #elif LAB3_ALLOC_ORDER == 2
+  L76: void kfree(void *page)
+  L91: void kref_inc(uint64 pa)
+  L99: uint kref_get(uint64 pa)
+  L107: uint kfreecount(void)
+  L111: uint64 kshared_count(void)
+  L115: uint64 kcow_copy_count(void)
+  L119: void kcow_record_copy(void)
+  L123: void kref_selftest(void)
+=== code/kernel/proc.c (470 lines) ===
+  L13: extern void printf(const char *fmt, ...);
+  L15: extern uint64 kvmsatp(void);
+  L16: extern void trampoline(void);
+  L18: struct proc *current_proc;
+  L19: static struct proc ptable[NPROC] __attribute__((aligned(4096)));
+  L20: static int next_pid = 2;
+  L21: static struct spinlock wait_lock;
+  L22: static struct spinlock ticks_lock;
+  L23: static uint64 ticks;
+  L25: struct cpu_state {
+  L31: static struct cpu_state cpus[NCPU];
+  L33: extern void swtch(struct context *, struct context *);
+  L35: void push_off(void)
+  L43: void pop_off(void)
+  L50: void acquire(spinlock_t *lk)
+  L57: void release(spinlock_t *lk)
+  L64: int holding(spinlock_t *lk) { return lk->locked != 0; }
+  L66: static uint kstrlen(const char *s) { uint n = 0; while (s[n]) n++; return n; }
+  L67: static int kstrcmp(const char *a, const char *b)
+  L72: static void copy_name(char *dst, const char *src)
+  L79: static void reset_context(struct proc *p)
+  L89: static int map_trapframe(pagetable_t pt, struct proc *p)
+  L97: static uint64 loaded_entry;
+  L98: static int load_program(struct proc *p,const char *name,pagetable_t *outpt,uint *outmemsz,uint *outbrk,uint64 *outstack_
+  L117:   uint64 data_end=PGROUNDUP(sz),stack_start=data_end+LAB3_GUARD_PAGES*PGSIZE;
+  L122: static int default_tickets(const char *name)
+  L130: static void align_pass(struct proc *p)
+  L141: static void forkret(void)
+  L149: #ifdef LAB6_SELFTEST
+  L153: #ifdef LAB6_SELFTEST
+  L157:     struct file *in=filealloc(),*out=filealloc();if(!in || !out)panic("console files");
+  L161:     if(proc_exec("/sh",0,0)<0)panic("disk sh exec");
+  L162:     printf("LAB6 disk ELF /sh loaded\n");dump_pagetable(p->pagetable);
+  L167: static void sched(void)
+  L180: static void scheduler(void) __attribute__((noreturn));
+  L181: static void scheduler(void)
+  L210: void procinit(void)
+  L227: void proc_map_trapframe(void)
+  L232: uint64 proc_satp(void) { return current_proc ? MAKE_SATP(current_proc->pagetable) : 0; }
+  L233: int user_range(const void *addr, uint n)
+  L239: int proc_exec(const char *name, int argc, const char *const argv[])
+  L277: int proc_fork(void)
+  L308: int proc_wait(uint64 status_addr)
+  L332: void proc_exit(int status)
+  L351: int proc_getpid(void) { return current_proc ? current_proc->pid : -1; }
+  L352: void proc_start(void) { scheduler(); }
+  L354: void proc_yield(void)
+  L364: void proc_sleep(void *chan, spinlock_t *lk)
+  L377: void proc_wakeup(void *chan)
+  L394: int proc_pause(int n)
+  L407: int proc_schedstat(int pid, int *cpu, int *slice)
+  L419: int proc_settickets(int n)
+  L428: int proc_kill(int pid)
+  L440: uint64 proc_time_rdtime(void) { return r_time(); }
+  L442: void proc_clocktick(void)
+  L450: void proc_account_tick(void)
+  L460: void proc_dump(void)
+=== code/kernel/proc.h (139 lines) ===
+  L1: #ifndef LAB2_PROC_H
+  L2: #define LAB2_PROC_H
+  L8: #define PROC_MEM_SIZE (256 * 1024)
+  L9: #define KSTACK_SIZE   4096
+  L17: struct context {
+  L34: struct trapframe {
+  L73: enum procstate { UNUSED, USED, RUNNABLE, RUNNING, SLEEPING, ZOMBIE };
+  L75: struct proc {
+  L107: void push_off(void);
+  L108: void pop_off(void);
+  L109: void acquire(spinlock_t *lk);
+  L110: void release(spinlock_t *lk);
+  L111: int holding(spinlock_t *lk);
+  L113: void procinit(void);
+  L114: int proc_exec(const char *name, int argc, const char *const argv[]);
+  L115: int proc_fork(void);
+  L116: int proc_wait(uint64 status_addr);
+  L117: void proc_exit(int status) __attribute__((noreturn));
+  L118: int proc_getpid(void);
+  L119: void proc_start(void) __attribute__((noreturn));
+  L120: void proc_yield(void);
+  L121: void proc_sleep(void *chan, spinlock_t *lk);
+  L122: void proc_wakeup(void *chan);
+  L123: int proc_pause(int ticks);
+  L124: int proc_schedstat(int pid, int *cpu_ticks, int *last_slice_ticks);
+  L125: int proc_settickets(int tickets);
+  L126: int proc_kill(int pid);
+  L127: uint64 proc_time_rdtime(void);
+  L128: void proc_clocktick(void);
+  L129: void proc_account_tick(void);
+  L130: void proc_dump(void);
+  L131: uint64 proc_satp(void);
+  L132: void proc_map_trapframe(void);
+  L133: void usertrap(void);
+  L134: void kerneltrap(void *frame);
+  L135: void usertrapret(void) __attribute__((noreturn));
+  L136: void usertrap_return(void) __attribute__((noreturn));
+  L137: int user_range(const void *addr, uint n);
+=== code/kernel/syscall.c (146 lines) ===
+  L2: extern uint64 sys_open(void);
+  L3: extern uint64 sys_close(void);
+  L4: extern uint64 sys_fstat(void);
+  L5: extern uint64 sys_dup(void);
+  L6: extern uint64 sys_link(void);
+  L7: extern uint64 sys_unlink(void);
+  L8: extern uint64 sys_mkdir(void);
+  L9: extern uint64 sys_chdir(void);
+  L10: extern uint64 sys_mknod(void);
+  L11: extern uint64 sys_crash_at(void);
+  L12: extern uint64 sys_read(void);
+  L13: extern uint64 sys_write(void);
+  L24: static int
+  L25: tf_argint(struct trapframe *tf, int n, int *value)
+  L33: static int
+  L34: tf_argaddr(struct trapframe *tf, int n, uint64 *value)
+  L42: static int
+  L43: sys_exec(struct trapframe *tf)
+  L74: static uint64
+  L75: sys_sbrk(struct trapframe *tf)
+  L83:   if (next < (long long)p->stack_top || next > (long long)(TRAPFRAME - LAB3_GUARD_PAGES * PGSIZE))
+  L97: uint64
+  L98: syscall_dispatch(struct trapframe *tf)
+=== code/kernel/swtch.S (42 lines) ===
+=== code/kernel/bio.c (50 lines) ===
+  L8: static struct {struct spinlock lock; struct buf buf[LAB6_BUF_SLOTS];uint64 clock,reads,writes;} bc;
+  L9: void binit(void){initlock(&bc.lock,"bcache");for(int i=0;i<LAB6_BUF_SLOTS;i++)initsleeplock(&bc.buf[i].lock,"buf");}
+  L10: static struct buf *bget(uint dev,uint block){
+  L13:   for(int i=0;i<LAB6_BUF_SLOTS;i++){
+  L18:   for(int i=0;i<LAB6_BUF_SLOTS;i++){
+  L23:   if(!v)panic("bget: no buffers");
+  L32: struct buf *bread(uint d,uint n){struct buf *b=bget(d,n);if(!b->valid){virtio_disk_rw(b,0);bc.reads++;b->valid=1;}return
+  L33: void bwrite(struct buf *b){if(!holdingsleep(&b->lock))panic("bwrite unlocked");virtio_disk_rw(b,1);bc.writes++;b->dirty=
+  L34: void brelse(struct buf *b){if(!holdingsleep(&b->lock))panic("brelse unlocked");releasesleep(&b->lock);acquire(&bc.lock);
+  L35: void bpin(struct buf *b){acquire(&bc.lock);b->refcnt++;release(&bc.lock);}
+  L36: void bunpin(struct buf *b){acquire(&bc.lock);if(!b->refcnt)panic("bunpin count");b->refcnt--;release(&bc.lock);}
+  L37: void bio_selftest(void){
+  L39:   if(bc.reads!=r+1)panic("bio hit test");
+  L41:   for(int i=0;i<LAB6_BUF_SLOTS+2;i++){b=bread(ROOTDEV,1997-i);brelse(b);}
+  L42:   b=bread(ROOTDEV,1998);if(b->data[0]!=0x6b || !bc.writes)panic("bio dirty test");brelse(b);
+  L44:   for(int i=0;i<LAB6_BUF_SLOTS;i++){if(bc.buf[i].refcnt)panic("bio test ref");bc.buf[i].dev=0;bc.buf[i].valid=0;}
+  L45:   for(int i=0;i<LAB6_BUF_SLOTS;i++){b=bread(ROOTDEV,1900+i);brelse(b);}
+  L47:   int seen0=0,seen1=0;for(int i=0;i<LAB6_BUF_SLOTS;i++){seen0|=bc.buf[i].blockno==1900;seen1|=bc.buf[i].blockno==1901;}
+  L48:   if(!seen0 || seen1)panic("bio LFU test");
+  L49:   printf("BIO-SELFTEST PASS hit dirty-writeback LFU victim=1901 slots=%d\n",LAB6_BUF_SLOTS);
+=== code/kernel/log.c (18 lines) ===
+  L8: #define LOG_PIN_CAP ((LAB6_BUF_SLOTS-3<LAB6_LOG_BLOCKS)?LAB6_BUF_SLOTS-3:LAB6_LOG_BLOCKS)
+  L9: #define OP_MAX_BLOCKS ((LOG_PIN_CAP<MAXOPBLOCKS)?LOG_PIN_CAP:MAXOPBLOCKS)
+  L10: static struct {struct spinlock lock;int start,dev,outstanding,committing;struct {int n;int block[LAB6_LOG_BLOCKS];} lh;}
+  L11: static void head(int write){struct buf *b=bread(log.dev,log.start);if(write){memmove(b->data,&log.lh,sizeof(log.lh));bwr
+  L12: static void install(int recovering){for(int i=0;i<log.lh.n;i++){struct buf *l=bread(log.dev,log.start+1+i),*d=bread(log.
+  L13: void initlog(int dev,struct superblock *sb){initlock(&log.lock,"log");log.dev=dev;log.start=sb->logstart;if(sb->nlog!=LA
+  L14: void begin_op(void){acquire(&log.lock);while(log.committing || log.lh.n+(log.outstanding+1)*OP_MAX_BLOCKS>LOG_PIN_CAP)sl
+  L15: void log_write(struct buf *b){acquire(&log.lock);if(log.outstanding<1)panic("log outside op");int i;for(i=0;i<log.lh.n;i
+  L16: static void commit(void){if(!log.lh.n)return;for(int i=0;i<log.lh.n;i++){struct buf *l=bread(log.dev,log.start+1+i),*d=b
+  L17: void end_op(void){acquire(&log.lock);if(log.outstanding<1)panic("end_op count");int last=--log.outstanding==0;if(last)lo
+  L18: void log_selftest(void){begin_op();struct buf *b=bread(ROOTDEV,1999);for(int i=0;i<5;i++){b->data[0]=i;log_write(b);}if(
+=== code/kernel/fs.c (425 lines) ===
+  L23: #define min(a, b) ((a) < (b) ? (a) : (b))
+  L25: struct superblock sb;
+  L27: static void
+  L28: readsb(int dev, struct superblock *sbp)
+  L37: fsinit(int dev)
+  L41:     panic("invalid file system");
+  L45: static void
+  L46: bzero(int dev, int bno)
+  L56: static uint
+  L57: balloc(uint dev)
+  L77: static void
+  L78: bfree(int dev, uint b)
+  L84:     panic("freeing free block");
+  L92: struct {
+  L98: iinit(void)
+  L106: static struct inode *iget(uint dev, uint inum);
+  L108: struct inode *
+  L109: ialloc(uint dev, short type)
+  L128: iupdate(struct inode *ip)
+  L142: static struct inode *
+  L143: iget(uint dev, uint inum)
+  L159:     panic("iget: no inodes");
+  L171: struct inode *
+  L172: idup(struct inode *ip)
+  L181: ilock(struct inode *ip)
+  L184:     panic("ilock");
+  L199:       panic("ilock: no type");
+  L204: iunlock(struct inode *ip)
+  L207:     panic("iunlock");
+  L212: iput(struct inode *ip)
+  L224: iunlockput(struct inode *ip)
+  L230: static uint
+  L231: bmap(struct inode *ip, uint bn)
+  L249: itrunc(struct inode *ip)
+  L261: stati(struct inode *ip, struct stat *st)
+  L271: readi(struct inode *ip, int user_dst, uint64 dst, uint off, uint n)
+  L302: writei(struct inode *ip, int user_src, uint64 src, uint off, uint n)
+  L340: namecmp(const char *s, const char *t)
+  L353: struct inode *
+  L354: dirlookup(struct inode *dp, char *name, uint *poff)
+  L357:   if(dp->type!=T_DIR) panic("dirlookup type");
+  L359:     if(readi(dp,0,(uint64)&de,off,sizeof(de))!=sizeof(de)) panic("dirlookup read");
+  L366: dirlink(struct inode *dp, char *name, uint inum)
+  L378: static char *
+  L379: skipelem(char *path, char *name)
+  L400: static struct inode *
+  L401: namex(char *path, int nameiparent, char *name)
+  L414: struct inode *
+  L415: namei(char *path)
+  L421: struct inode *
+  L422: nameiparent(char *path, char *name)
+=== code/kernel/file.c (194 lines) ===
+  L4: // 其中 filewrite() 已内置与个性化参数 LAB6_BUF_SLOTS（8..16）及 LAB6_LOG_BLOCKS（24..39）
+  L5: // 协同的分块写入逻辑，确保单笔子事务固定的脏块数不超过 LOG_PIN_CAP。
+  L18: #define LOG_PIN_CAP   ((LAB6_BUF_SLOTS - 3 < LAB6_LOG_BLOCKS) ? (LAB6_BUF_SLOTS - 3) : LAB6_LOG_BLOCKS)
+  L19: #define OP_MAX_BLOCKS ((LOG_PIN_CAP < MAXOPBLOCKS) ? LOG_PIN_CAP : MAXOPBLOCKS)
+  L21: struct devsw devsw[NDEV];
+  L23: struct {
+  L28: static int
+  L29: console_dev_read(int user_dst, uint64 dst, int n)
+  L35: static int
+  L36: console_dev_write(int user_src, uint64 src, int n)
+  L43: fileinit(void)
+  L51: struct file *
+  L52: filealloc(void)
+  L70: struct file *
+  L71: filedup(struct file *f)
+  L75:     panic("filedup");
+  L83: fileclose(struct file *f)
+  L89:     panic("fileclose");
+  L108: filestat(struct file *f, uint64 addr)
+  L126: fileread(struct file *f, uint64 addr, int n)
+  L143:     panic("fileread");
+  L150: // 当 LAB6_BUF_SLOTS == 8（OP_MAX_BLOCKS == 5）时，单笔子事务按块边界切分，至多修改 4 个磁盘块。
+  L152: filewrite(struct file *f, uint64 addr, int n)
+  L164:     int max = ((OP_MAX_BLOCKS - 1 - 1 - 2) / 2) * BSIZE;
+  L190:     panic("filewrite");
+=== code/kernel/sysfile.c (289 lines) ===
+  L21: static int
+  L22: argfd(int n, int *pfd, struct file **pf)
+  L36: static int
+  L37: fdalloc(struct file *f)
+  L50: uint64
+  L51: sys_dup(void)
+  L64: uint64
+  L65: sys_read(void)
+  L78: uint64
+  L79: sys_write(void)
+  L92: uint64
+  L93: sys_close(void)
+  L105: uint64
+  L106: sys_fstat(void)
+  L116: static int
+  L117: isdirempty(struct inode *dp)
+  L123:       panic("isdirempty: readi");
+  L130: static struct inode *
+  L131: create(char *path, short type, short major, short minor)
+  L181: uint64
+  L182: sys_link(void)
+  L194: uint64
+  L195: sys_unlink(void)
+  L205:   if(writei(dp,0,(uint64)&de,off,sizeof(de))!=sizeof(de))panic("unlink write");
+  L211: uint64
+  L212: sys_open(void)
+  L230: uint64
+  L231: sys_mkdir(void)
+  L246: uint64
+  L247: sys_mknod(void)
+  L265: uint64
+  L266: sys_chdir(void)
+=== code/kernel/virtio_disk.c (268 lines) ===
+  L24: #define R(r) ((volatile uint32 *)(VIRTIO0 + (r)))
+  L26: static struct disk {
+  L45: virtio_disk_init(void)
+  L54:     panic("could not find virtio disk");
+  L85:     panic("virtio disk FEATURES_OK unset");
+  L91:     panic("virtio disk should not be ready");
+  L95:     panic("virtio disk has no queue 0");
+  L97:     panic("virtio disk max queue too short");
+  L103:     panic("virtio disk kalloc");
+  L126: static int
+  L127: alloc_desc(void)
+  L138: static void
+  L139: free_desc(int i)
+  L142:     panic("free_desc 1");
+  L144:     panic("free_desc 2");
+  L153: static void
+  L154: free_chain(int i)
+  L167: static int
+  L168: alloc3_desc(int *idx)
+  L182: virtio_disk_rw(struct buf *b, int write)
+  L246: virtio_disk_intr(void)
+  L258:       panic("virtio_disk_intr status");
+=== code/kernel/crash.c (66 lines) ===
+  L26: #define TEST_DEVICE_PA       0x100000UL
+  L27: #define RESET_MAGIC          0x7777U
+  L29: #define CRASH_BEFORE_OP      0
+  L30: #define CRASH_LOG_WRITING    1
+  L31: #define CRASH_LOG_WRITTEN    2
+  L32: #define CRASH_HEADER_DONE    3
+  L33: #define CRASH_INSTALL_HALF   4
+  L34: #define CRASH_INSTALL_DONE   5
+  L36: static volatile int armed_crash_stage = 0;
+  L39: crash_should_fire(int stage)
+  L45: crash_at(int stage)
+  L51:   panic("crash_at: reset failed (check TEST_DEVICE_PA mapping in kvminit)");
+  L55: uint64
+  L56: sys_crash_at(void)
+=== code/kernel/fs_adapter.c (16 lines) ===
+  L6: void initlock(struct spinlock *l,char *name){l->locked=0;l->name=name;l->cpu=0;}
+  L7: struct proc *myproc(void){return current_proc;}
+  L8: void sleep(void *c,struct spinlock *l){proc_sleep(c,l);}void wakeup(void *c){proc_wakeup(c);}
+  L9: int argint(int n){return (int)argaddr(n);}uint64 argaddr(int n){struct trapframe *t=&current_proc->tf;return n==0?t->a0:
+  L10: int argstr(int n,char *s,int max){return copyinstr(current_proc->pagetable,s,argaddr(n),max);}
+  L11: int consoleread(uint64 dst,int n){char buf[128];consoleintr();int r=console_read(buf,n>128?128:n);return r>0 && copyout(
+  L12: int consolewrite(uint64 src,int n){for(int i=0;i<n;i++){char c;consoleintr();if(copyin(current_proc->pagetable,&c,src+i,
+  L14: void *memset(void *dst,int c,uint n){uchar *p=dst;for(uint i=0;i<n;i++)p[i]=c;return dst;}
+  L15: void *memmove(void *dst,const void *src,uint n){uchar *d=dst;const uchar *s=src;if(s<d && d<s+n){for(uint i=n;i;i--)d[i-
+  L16: void panic(const char *s){intr_off();printf("panic: %s\n",s);for(;;)asm volatile("wfi");}
+=== code/kernel/buf.h (6 lines) ===
+  L1: #ifndef LAB6_BUF_H
+  L2: #define LAB6_BUF_H
+  L5: struct buf {int valid,disk,dirty;uint dev,blockno,refcnt;struct sleeplock lock;uint64 freq,stamp,last_use;uchar data[BSI
+=== code/kernel/fs.h (66 lines) ===
+  L8: #define FS_H
+  L10: #define ROOTINO 1      // 根目录 inode 编号
+  L11: #define BSIZE   1024   // 磁盘逻辑块大小（字节）
+  L14: struct superblock {
+  L19:   uint nlog;           // 日志区总块数（1 个日志头块 + LAB6_LOG_BLOCKS 个日志数据块）
+  L25: #define FSMAGIC 0x10203040
+  L27: #define NDIRECT   12
+  L28: #define NINDIRECT (BSIZE / sizeof(uint))
+  L29: #define MAXFILE   (NDIRECT + NINDIRECT)
+  L32: struct dinode {
+  L42: #define IPB (BSIZE / sizeof(struct dinode))
+  L45: #define IBLOCK(i, sb) ((i) / IPB + (sb).inodestart)
+  L48: #define BPB (BSIZE * 8)
+  L51: #define BBLOCK(b, sb) ((b) / BPB + (sb).bmapstart)
+  L54: #define DIRSIZ 14
+  L57: struct dirent {
+=== code/kernel/lab5.h (18 lines) ===
+  L1: #ifndef LAB5_H
+  L2: #define LAB5_H
+  L5: #define PTE_COW (1L << 8)
+  L6: #define PTE_RSW1 (1L << 9)
+  L8: void kref_inc(uint64 pa);
+  L9: uint kref_get(uint64 pa);
+  L10: uint64 kshared_count(void);
+  L11: uint64 kcow_copy_count(void);
+  L12: void kcow_record_copy(void);
+  L13: void kref_selftest(void);
+  L14: int cow_alloc(pagetable_t pt, uint64 va);
+  L15: int uvm_check_range(pagetable_t pt, uint64 va, uint64 len, int want);
+  L16: int copyinstr(pagetable_t pt, char *dst, uint64 va, uint64 max);
+=== code/kernel/defs.h (23 lines) ===
+  L1: #ifndef LAB6_DEFS_H
+  L2: #define LAB6_DEFS_H
+  L6: struct proc; struct spinlock; struct sleeplock; struct buf; struct superblock; struct inode; struct file; struct stat;
+  L7: void printf(const char*,...); void panic(const char*) __attribute__((noreturn));
+  L8: void *memset(void*,int,uint); void *memmove(void*,const void*,uint);
+  L9: void initlock(struct spinlock*,char*);void acquire(struct spinlock*);void release(struct spinlock*);int holding(struct s
+  L10: struct proc *myproc(void);void sleep(void*,struct spinlock*);void wakeup(void*);
+  L11: int argint(int);uint64 argaddr(int);int argstr(int,char*,int);
+  L12: void initsleeplock(struct sleeplock*,char*);void acquiresleep(struct sleeplock*);void releasesleep(struct sleeplock*);in
+  L13: void binit(void);struct buf *bread(uint,uint);void bwrite(struct buf*);void brelse(struct buf*);void bpin(struct buf*);v
+  L14: void virtio_disk_init(void);void virtio_disk_rw(struct buf*,int);void virtio_disk_intr(void);
+  L15: void initlog(int,struct superblock*);void begin_op(void);void end_op(void);void log_write(struct buf*);
+  L16: void crash_at(int);int crash_should_fire(int);
+  L17: void iinit(void);void fsinit(int);struct inode *ialloc(uint,short);void iupdate(struct inode*);struct inode *idup(struct
+  L18: int readi(struct inode*,int,uint64,uint,uint);int writei(struct inode*,int,uint64,uint,uint);
+  L19: int namecmp(const char*,const char*);struct inode *dirlookup(struct inode*,char*,uint*);int dirlink(struct inode*,char*,
+  L20: void fileinit(void);struct file *filealloc(void);struct file *filedup(struct file*);void fileclose(struct file*);int fil
+  L21: int consoleread(uint64,int);int consolewrite(uint64,int);
+  L22: void bio_selftest(void);void log_selftest(void);
+=== code/mkfs/mkfs.c (307 lines) ===
+  L8: #define stat xv6_stat // avoid clash with host struct stat
+  L16: #define static_assert(a, b)                                                    \
+  L24: #define NINODES 200
+  L29: int nbitmap = FSSIZE / BPB + 1;
+  L30: int ninodeblocks = NINODES / IPB + 1;
+  L31: #ifndef LAB6_LOG_BLOCKS
+  L32: #define LAB6_LOG_BLOCKS LOGBLOCKS
+  L34: int nlog = LAB6_LOG_BLOCKS + 1; // 1 个日志头块 + LAB6_LOG_BLOCKS 个日志数据块（直接读取 course_sid.h）
+  L35: int nmeta;   // Number of meta blocks (boot, sb, nlog, inode, bitmap)
+  L36: int nblocks; // Number of data blocks
+  L38: int fsfd;
+  L39: struct superblock sb;
+  L41: uint freeinode = 1;
+  L42: uint freeblock;
+  L44: void balloc(int);
+  L45: void wsect(uint, void *);
+  L46: void winode(uint, struct dinode *);
+  L47: void rinode(uint inum, struct dinode *ip);
+  L48: void rsect(uint sec, void *buf);
+  L49: uint ialloc(ushort type);
+  L50: void iappend(uint inum, void *p, int n);
+  L51: void die(const char *);
+  L55: xshort(ushort x)
+  L64: uint
+  L65: xint(uint x)
+  L77: main(int argc, char *argv[])
+  L183: wsect(uint sec, void *buf)
+  L192: winode(uint inum, struct dinode *ip)
+  L206: rinode(uint inum, struct dinode *ip)
+  L219: rsect(uint sec, void *buf)
+  L227: uint
+  L228: ialloc(ushort type)
+  L242: balloc(int used)
+  L257: #define min(a, b) ((a) < (b) ? (a) : (b))
+  L260: iappend(uint inum, void *xp, int n)
+  L303: die(const char *s)

@@ -1,0 +1,34 @@
+{
+  "lab1": {
+    "rc": 0,
+    "out": "[ok] QEMU -d int log contains only expected later-Lab traps\n[ok] UART bytes match expect_banner.txt (294 bytes)\n[ok] two cold boots are identical"
+  },
+  "lab2-smoke": {
+    "rc": 0,
+    "out": "boot ok\nEXPECT 'sh>': PASS\nEXPECT 'hi: user program running, pid=[0-9]+': PASS\nEXPECT 'sh>': PASS\nEXPECT 'TEST-1 PASS: unknown syscalls all return -1': PASS\nEXPECT 'sh>': PASS\nlog → /mnt/e/Users/27226/Documents/ChatGPT/OS实践/期末综合实验交付/实测证据-2024302111427/regressions/lab2-smoke-uart.log;EXPECT 失败 0 条"
+  },
+  "lab2-bufstorm": {
+    "rc": 0,
+    "out": "boot ok\nEXPECT 'sh>': PASS\nEXPECT 'BUFSTORM lines=4 bytes=8': PASS\nEXPECT 'sh>': PASS\nlog → /mnt/e/Users/27226/Documents/ChatGPT/OS实践/期末综合实验交付/实测证据-2024302111427/regressions/lab2-bufstorm-uart.log;EXPECT 失败 0 条"
+  },
+  "lab2-overflow": {
+    "rc": 0,
+    "out": "boot ok\nEXPECT 'sh>': PASS\nEXPECT 'BUFSTORM lines=4 bytes=[0-9]+': PASS\nEXPECT 'sh>': PASS\nlog → /mnt/e/Users/27226/Documents/ChatGPT/OS实践/期末综合实验交付/实测证据-2024302111427/regressions/lab2-overflow-uart.log;EXPECT 失败 0 条"
+  },
+  "lab2-spin": {
+    "rc": 0,
+    "out": "boot ok\nEXPECT 'sh>': PASS\nEXPECT 'ping': PASS\nEXPECT 'spin [0-9]+': PASS\nlog → /mnt/e/Users/27226/Documents/ChatGPT/OS实践/期末综合实验交付/实测证据-2024302111427/regressions/lab2-spin-uart.log;EXPECT 失败 0 条"
+  },
+  "lab3-smoke": {
+    "rc": 0,
+    "out": "boot ok\nEXPECT 'TEST-3a PASS: wild write killed': PASS\nEXPECT 'TEST-3b PASS: beyond-sbrk access killed': PASS\nEXPECT 'sh>': PASS\nEXPECT 'TEST-4 PASS: OOM returned error': PASS\nEXPECT 'sh>': PASS\nlog → /mnt/e/Users/27226/Documents/ChatGPT/OS实践/期末综合实验交付/实测证据-2024302111427/regressions/lab3-smoke-uart.log;EXPECT 失败 0 条"
+  },
+  "lab4": {
+    "rc": 0,
+    "out": "[ok] boot: exact Lab1 banner, Lab3 page-table dump, shell\n[ok] lab4check: PASS and shell returned\nRESULT abi_boundaries = 10\nRESULT sleep_wait = 6 children x 6 pauses; elapsed=9021610\n[ok] alt: PASS and shell returned\n[ok] bench: PASS and shell returned\nRESULT avg_fork_wait = 10999\nRESULT concurrent_children = 8\n[ok] stride_test: PASS and shell returned\nRESULT stride_ratio = 75:225\n[ok] policychange: PASS and shell returned\nRESULT policy_before = 20:60\nRESULT policy_after = 60:20\n[ok] real QEMU tests: lab4check, alt, bench, stride_test, policychange\nUART transcript: /mnt/e/Users/27226/Documents/ChatGPT/OS实践/期末综合实验交付/实测证据-2024302111427/regressions/lab4-uart.log"
+  },
+  "lab5": {
+    "rc": 0,
+    "out": "[ok] boot: exact Lab1 banner, Lab3 page-table dump, shell\n[ok] zerocopy: PASS and shell returned\nT5-1 copies: 0 -> 1 (delta 1)\nT5-1 PASS: fork-immediately-exec ~zero copy\n[ok] cowpair: PASS and shell returned\nT5-2 copies delta = 2 (expect 2)\nT5-2 PASS: pair-write exact 2 copies, data isolated\n[ok] echo hi: PASS and shell returned\nT5-3 PASS: argc=2 argv[0]=echo aligned\n[ok] echo one two three: PASS and shell returned\nT5-3 PASS: argc=4 argv[0]=echo aligned\n[ok] cowtest: PASS and shell returned\nlab5: rejected store va=0x0 epc=0x312\nlab5: rejected store va=0x4fff epc=0x36e\nT5-3 PASS: argc=2 argv[0]=echo aligned\nCOWTEST PASS: cross-page multiway copyout readonly guard argv rollback\n[cow] pid=8 reached LAB5_COW_BUDGET=195, downgrade: continue copying\nCOWTEST budget copies >= 198, continued\n[cow] pid=8 reached LAB5_COW_BUDGET=195, downgrade: continue copying\nCOWTEST budget copies >= 198, continued\nCOWTEST PASS: exec reset and budget recovery\n[ok] cowoom: PASS and shell returned\nCOWOOM partial fork rollback returned -1\nCOWOOM exhausted: next shared store must be killed\nlab5: rejected store va=0x5000 epc=0x150\nCOWOOM PASS: partial fork rollback, store OOM killed, pool recovered\n[ok] vmtest: PASS and shell returned\nVMTEST PASS: 12 allocate-fork-write-wait-shrink cycles shared=0\n[ok] badaccess: PASS and shell returned\nlab5: rejected store va=0x0 epc=0x10\n[ok] memcap: PASS and shell returned\nTEST-4 PASS: OOM returned error after 2023 chunks; existing alloc intact; kernel alive\n[ok] real QEMU tests: zerocopy, cowpair, echo hi, echo one two three, cowtest, cowoom, vmtest, badaccess, memcap\nUART transcript: /mnt/e/Users/27226/Documents/ChatGPT/OS实践/期末综合实验交付/实测证据-2024302111427/regressions/lab5-uart.log"
+  }
+}

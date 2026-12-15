@@ -1,0 +1,1567 @@
+{
+  "stable_probed_fsstress_r1": {
+    "case": "fsstress_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "5bf5bb3ccae1c3c1eb2e511a3bb3676e00f77e5e7574e977fcf73015f3c29add",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": {
+      "total_lines": 796,
+      "async0_count": 373,
+      "async0_sample": [
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall"
+      ]
+    }
+  },
+  "stable_probed_absorb": {
+    "case": "absorb_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe absorb",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "e9540a1054d25394ecb461abbc2d2db68f238da425db925f3e98941d9862bc8e",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "stable_probed_multi": {
+    "case": "multi_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe multi",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "49bda0d5b291e8c0505a1d9b55ca25dda39210f206f9a9b1201b074b15852fee",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "unthrottled_fsstress_r1": {
+    "case": "fsstress_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "64ef7dec444a0a60c0db6555cdfffab7c8c9494be93383ef7e2bff9b800771cd",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "unthrottled_multi_r1": {
+    "case": "multi_r1",
+    "status": "panic",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe multi",
+        "status": "panic"
+      }
+    ],
+    "panic_lines": [
+      "panic: bget: no buffers"
+    ],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "e285a02a2a9ad449d614b1eebcd9c23e95307e5fad8a56b047790ba95422b35d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": {
+      "total_lines": 438,
+      "async0_count": 94,
+      "async0_sample": [
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall"
+      ]
+    }
+  },
+  "unthrottled_multi_r2": {
+    "case": "multi_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe multi",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "7243cf8f55cfa20f4ce68ebcd01226a58f361b806b347c837e7b4ea1b8a9a55b",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "unthrottled_multi_r3": {
+    "case": "multi_r3",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe multi",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "05588631be609967ab7eac2371626d7e712eff88168c58890ede6d323d840263",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "dup_bpin_fsstress_r1": {
+    "case": "fsstress_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "5bf5bb3ccae1c3c1eb2e511a3bb3676e00f77e5e7574e977fcf73015f3c29add",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "dup_bpin_absorb_r1": {
+    "case": "absorb_r1",
+    "status": "panic",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe absorb",
+        "status": "panic"
+      }
+    ],
+    "panic_lines": [
+      "panic: bget: no buffers"
+    ],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "f4f171e2d2a91ea75c3c13dc941569cbf63183a159d93310e04baab97b874faa",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": {
+      "total_lines": 258,
+      "async0_count": 49,
+      "async0_sample": [
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall"
+      ]
+    }
+  },
+  "dup_bpin_fsstress_r2": {
+    "case": "fsstress_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "5bf5bb3ccae1c3c1eb2e511a3bb3676e00f77e5e7574e977fcf73015f3c29add",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "dup_bpin_absorb_r2": {
+    "case": "absorb_r2",
+    "status": "panic",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe absorb",
+        "status": "panic"
+      }
+    ],
+    "panic_lines": [
+      "panic: bget: no buffers"
+    ],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "f4f171e2d2a91ea75c3c13dc941569cbf63183a159d93310e04baab97b874faa",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "dup_bpin_fsstress_r3": {
+    "case": "fsstress_r3",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      },
+      {
+        "cmd": "fsstress",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "5bf5bb3ccae1c3c1eb2e511a3bb3676e00f77e5e7574e977fcf73015f3c29add",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "dup_bpin_absorb_r3": {
+    "case": "absorb_r3",
+    "status": "panic",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe absorb",
+        "status": "panic"
+      }
+    ],
+    "panic_lines": [
+      "panic: bget: no buffers"
+    ],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "f4f171e2d2a91ea75c3c13dc941569cbf63183a159d93310e04baab97b874faa",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_s1_r1": {
+    "case": "stage1_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "970c1437c58d9e56a97d9848b151f206d14c527d1aa65d4fff6d7bfde7168f5d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_s1_r2": {
+    "case": "stage1_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "970c1437c58d9e56a97d9848b151f206d14c527d1aa65d4fff6d7bfde7168f5d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_s2_r1": {
+    "case": "stage2_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "0c1d417a9b878d1f733e65effb38f99508e89c087e364104f391b6ea637312e2",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_s2_r2": {
+    "case": "stage2_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "0c1d417a9b878d1f733e65effb38f99508e89c087e364104f391b6ea637312e2",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_s3_r1": {
+    "case": "stage3_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_s3_r2": {
+    "case": "stage3_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_early_head_s1_r1": {
+    "case": "stage1_r1",
+    "status": "panic",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "panic"
+      }
+    ],
+    "panic_lines": [
+      "panic: ilock: no type"
+    ],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9aa3f703533380006849489eda3bee2e67b6d1de6a1c06c35662e53b5d10d73d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 0,
+        "data_blk0": 0,
+        "content_text": "",
+        "content_hex": "",
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_blk0_first32_text": ""
+      }
+    },
+    "int_summary": null
+  },
+  "wal_early_head_s2_r1": {
+    "case": "stage2_r1",
+    "status": "panic",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "panic"
+      }
+    ],
+    "panic_lines": [
+      "panic: ilock: no type"
+    ],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "b9582bba4cb52086a1f1cff499f1af7162dc3c52f48d3bfaa3054b70309292c4",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 0,
+        "data_blk0": 0,
+        "content_text": "",
+        "content_hex": "",
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_blk0_first32_text": ""
+      }
+    },
+    "int_summary": null
+  },
+  "wal_early_head_s3_r1": {
+    "case": "stage3_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_s1_r1": {
+    "case": "stage1_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "970c1437c58d9e56a97d9848b151f206d14c527d1aa65d4fff6d7bfde7168f5d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_s1_r2": {
+    "case": "stage1_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "970c1437c58d9e56a97d9848b151f206d14c527d1aa65d4fff6d7bfde7168f5d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_s2_r1": {
+    "case": "stage2_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "0c1d417a9b878d1f733e65effb38f99508e89c087e364104f391b6ea637312e2",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_s2_r2": {
+    "case": "stage2_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "0c1d417a9b878d1f733e65effb38f99508e89c087e364104f391b6ea637312e2",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_s3_r1": {
+    "case": "stage3_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_s3_r2": {
+    "case": "stage3_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "restored_absorb_r1": {
+    "case": "absorb_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe absorb",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "e9540a1054d25394ecb461abbc2d2db68f238da425db925f3e98941d9862bc8e",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "restored_multi_r1": {
+    "case": "multi_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe multi",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "49bda0d5b291e8c0505a1d9b55ca25dda39210f206f9a9b1201b074b15852fee",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "restored_absorb_r2": {
+    "case": "absorb_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe absorb",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "e9540a1054d25394ecb461abbc2d2db68f238da425db925f3e98941d9862bc8e",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "restored_multi_r2": {
+    "case": "multi_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe multi",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "49bda0d5b291e8c0505a1d9b55ca25dda39210f206f9a9b1201b074b15852fee",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "restored_absorb_r3": {
+    "case": "absorb_r3",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe absorb",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "e9540a1054d25394ecb461abbc2d2db68f238da425db925f3e98941d9862bc8e",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  },
+  "restored_multi_r3": {
+    "case": "multi_r3",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "f11probe multi",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "49bda0d5b291e8c0505a1d9b55ca25dda39210f206f9a9b1201b074b15852fee",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": null
+    },
+    "int_summary": null
+  }
+}

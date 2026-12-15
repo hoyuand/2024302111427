@@ -1,0 +1,674 @@
+{
+  "wal_unpinned_torn_s1_r1": {
+    "case": "stage1_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "e429a96027d74668ae6536894d7f3f8210ac08f0dd53914f94bb688c60d65ad5",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "STAGE-1-COMM",
+        "content_hex": "53544147452d312d434f4d4d",
+        "content_sha256": "aad909757f8e3b26ebbd7e48ae9a897f3ff8e036c818b884c0e4a38fff32c39c",
+        "raw_blk0_first32_text": "STAGE-1-COMMITTED\n"
+      }
+    },
+    "int_summary": {
+      "total_lines": 215,
+      "async0_count": 127,
+      "async0_sample": [
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall"
+      ]
+    }
+  },
+  "wal_unpinned_torn_s1_r2": {
+    "case": "stage1_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "e429a96027d74668ae6536894d7f3f8210ac08f0dd53914f94bb688c60d65ad5",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "STAGE-1-COMM",
+        "content_hex": "53544147452d312d434f4d4d",
+        "content_sha256": "aad909757f8e3b26ebbd7e48ae9a897f3ff8e036c818b884c0e4a38fff32c39c",
+        "raw_blk0_first32_text": "STAGE-1-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_torn_s2_r1": {
+    "case": "stage2_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "a75e182be1287308643320f940dc514abe3ef39da75294cca175ebc5365f3b5e",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "STAGE-2-COMM",
+        "content_hex": "53544147452d322d434f4d4d",
+        "content_sha256": "83b055dd3f03823eb8fbe7df3ac3a0a5ad23daeae0d20e84360c41b966ac7743",
+        "raw_blk0_first32_text": "STAGE-2-COMMITTED\n"
+      }
+    },
+    "int_summary": {
+      "total_lines": 217,
+      "async0_count": 127,
+      "async0_sample": [
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall"
+      ]
+    }
+  },
+  "wal_unpinned_torn_s2_r2": {
+    "case": "stage2_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "a75e182be1287308643320f940dc514abe3ef39da75294cca175ebc5365f3b5e",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "STAGE-2-COMM",
+        "content_hex": "53544147452d322d434f4d4d",
+        "content_sha256": "83b055dd3f03823eb8fbe7df3ac3a0a5ad23daeae0d20e84360c41b966ac7743",
+        "raw_blk0_first32_text": "STAGE-2-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_torn_s3_r1": {
+    "case": "stage3_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_unpinned_torn_s3_r2": {
+    "case": "stage3_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_torn_s1_r1": {
+    "case": "stage1_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "970c1437c58d9e56a97d9848b151f206d14c527d1aa65d4fff6d7bfde7168f5d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": {
+      "total_lines": 206,
+      "async0_count": 127,
+      "async0_sample": [
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall"
+      ]
+    }
+  },
+  "wal_restored_torn_s1_r2": {
+    "case": "stage1_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 1",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "970c1437c58d9e56a97d9848b151f206d14c527d1aa65d4fff6d7bfde7168f5d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_torn_s2_r1": {
+    "case": "stage2_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "0c1d417a9b878d1f733e65effb38f99508e89c087e364104f391b6ea637312e2",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": {
+      "total_lines": 207,
+      "async0_count": 127,
+      "async0_sample": [
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000000734, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall",
+        "riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x000000000000072c, tval:0x0000000000000000, desc=user_ecall"
+      ]
+    }
+  },
+  "wal_restored_torn_s2_r2": {
+    "case": "stage2_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 2",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=0"
+    ],
+    "disk": {
+      "image_sha256": "0c1d417a9b878d1f733e65effb38f99508e89c087e364104f391b6ea637312e2",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 12,
+        "data_blk0": 233,
+        "content_text": "OLD-CONTENT\n",
+        "content_hex": "4f4c442d434f4e54454e540a",
+        "content_sha256": "8125936c4337cf1cfa6276bc0461e81adc46d96b4050f5d6a72098361facd5e5",
+        "raw_blk0_first32_text": "OLD-CONTENT\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_torn_s3_r1": {
+    "case": "stage3_r1",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  },
+  "wal_restored_torn_s3_r2": {
+    "case": "stage3_r2",
+    "status": "ok",
+    "steps": [
+      {
+        "cmd": "<boot>",
+        "status": "ok"
+      },
+      {
+        "cmd": "crashtest 3",
+        "status": "ok"
+      },
+      {
+        "cmd": "cat crashfile",
+        "status": "ok"
+      }
+    ],
+    "panic_lines": [],
+    "wal_recover_lines": [
+      "WAL recover header.n=0",
+      "WAL recover header.n=2"
+    ],
+    "disk": {
+      "image_sha256": "9a6f7172872c746484c716cf6c33b8fc09f95b3b55d9d8e225f3be11b742139d",
+      "superblock": {
+        "magic": "0x10203040",
+        "size": 2000,
+        "nblocks": 1956,
+        "ninodes": 200,
+        "nlog": 28,
+        "logstart": 2,
+        "inodestart": 30,
+        "bmapstart": 43
+      },
+      "log_header": {
+        "n": 0,
+        "blocks": []
+      },
+      "crashfile": {
+        "inum": 25,
+        "inode_blk": 31,
+        "size": 18,
+        "data_blk0": 233,
+        "content_text": "STAGE-3-COMMITTED\n",
+        "content_hex": "53544147452d332d434f4d4d49545445440a",
+        "content_sha256": "1f8dc96ae4d3fd1bf882eb8f36d761850474e73b31c5ba0f008d5c7b2da69c9b",
+        "raw_blk0_first32_text": "STAGE-3-COMMITTED\n"
+      }
+    },
+    "int_summary": null
+  }
+}

@@ -1,0 +1,2 @@
+1fd46301ce996eb6306e6b86ec932a241448b019849ad39ac2c59e9e3567c265  /tmp/lab7-f11-baseline/stable/code/kernel/kernel
+63b357b37e986337b5d22439f6936343c3213d63344cdf97439c2a122a516d03  /tmp/lab7-f11-baseline/stable/code/fs.img

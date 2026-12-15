@@ -1,0 +1,73 @@
+{
+  "6ae700c_parent_bufstorm": "xxxxxxxxxxxxxxxxxx failed\nsh> exec xxxxxxxxxxxxxxxxxxx\n failed\nsh> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nexec xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx failed\nsh> exec xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx failed\nsh> exec xxxxxxxxxxxxxx\n failed\nsh> ",
+  "6ae700c_fix_bufstorm": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nBUFSTORM lines=4 bytes=512\nsh> ",
+  "be314e9_fix_60s": {
+    "steps": [
+      [
+        "boot",
+        "ok"
+      ],
+      [
+        "policychange",
+        "ok"
+      ]
+    ],
+    "uart_tail": "a=0x0 pa=0x84045000 perm=r-xu\nLEAF va=0x1000 pa=0x84093000 perm=rw-u\nLEAF va=0x4000 pa=0x84043000 perm=rw-u\nL2 va=0x3fc0000000 pa=0x84046000 perm=----\nL1 va=0x3fffe00000 pa=0x84091000 perm=----\nLEAF va=0x3fffffe000 pa=0x80015000 perm=rw--\nLEAF va=0x3ffffff000 pa=0x800d9000 perm=r-x-\nDUMP-PAGETABLE end\nsh> policychange\nRESULT policy_before = 20:60\nRESULT policy_after = 60:20\nPASS: policychange\nsh> "
+  },
+  "313879c_user_bins": [
+    "badaccess.bin",
+    "badaccess.elf",
+    "badaccess.o",
+    "badecall.bin",
+    "badecall.elf",
+    "badecall.o",
+    "bufstorm.bin",
+    "bufstorm.elf",
+    "bufstorm.o",
+    "hi.bin",
+    "hi.elf",
+    "hi.o",
+    "memcap.bin",
+    "memcap.elf",
+    "memcap.o",
+    "printf.o",
+    "sh.bin",
+    "sh.elf",
+    "sh.o",
+    "spin.bin",
+    "spin.elf",
+    "spin.o",
+    "ulib.o",
+    "usys.o"
+  ],
+  "addr_info": {
+    "repro_unthrottled_cap": {
+      "syms": [
+        "0000000080005706 T panic"
+      ],
+      "bget_panic_calls": [],
+      "addr2line": []
+    },
+    "repro_dup_bpin": {
+      "syms": [
+        "0000000080005714 T panic"
+      ],
+      "bget_panic_calls": [],
+      "addr2line": []
+    },
+    "stable_probed": {
+      "syms": [
+        "0000000080005700 T panic"
+      ],
+      "bget_panic_calls": [],
+      "addr2line": []
+    },
+    "pressure_restored": {
+      "syms": [
+        "0000000080005700 T panic"
+      ],
+      "bget_panic_calls": [],
+      "addr2line": []
+    }
+  }
+}

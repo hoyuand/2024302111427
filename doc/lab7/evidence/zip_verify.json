@@ -1,0 +1,66 @@
+{
+  "commit": "e150d4511bbd069034cbbdbff9105b0c1d629302",
+  "zip_path": "/mnt/e/Users/27226/Documents/ChatGPT/OS实践/期末综合实验交付/lab1-6-2024302111427.zip",
+  "zip_bytes": 128374,
+  "zip_sha256": "b8eda0b8b61bb2fa66f566ad4ada15134cafb95a2be58502c5d8855cccd1ab75",
+  "zip_crc_error": null,
+  "file_count": 118,
+  "forbidden_entries": [],
+  "sample_paths": [
+    ".gitattributes",
+    ".gitignore",
+    "code/Makefile",
+    "code/Makefile.upgrade",
+    "code/README.md",
+    "code/check_expect.py",
+    "code/expect_banner.txt",
+    "code/kernel/bio.c",
+    "code/kernel/buf.h",
+    "code/kernel/console.c",
+    "code/kernel/console.h",
+    "code/kernel/course_sid.h",
+    "code/kernel/crash.c",
+    "code/kernel/defs.h",
+    "code/kernel/elf.h"
+  ],
+  "build_tail": [
+    "./mkfs/mkfs fs.img user/_sh user/_hi user/_spin user/_badecall user/_bufstorm user/_badaccess user/_memcap user/_alt user/_lab4check user/_policychange user/_bench user/_lottery_test user/_stride_test user/_zerocopy user/_cowpair user/_echo user/_cowtest user/_cowoom user/_vmtest user/_fsstress user/_cat user/_crashtest user/_fstest",
+    "nmeta 44 (boot, super, log blocks 28, inode blocks 13, bitmap blocks 1) blocks 1956 total 2000",
+    "balloc: first 233 blocks have been allocated",
+    "balloc: write bitmap block at sector 43",
+    "make: Leaving directory '/home/ubuntu/lab7_work/verify_zip/code'"
+  ],
+  "fsimg_tail": [
+    "make: Entering directory '/home/ubuntu/lab7_work/verify_zip/code'",
+    "make: 'fs.img' is up to date.",
+    "make: Leaving directory '/home/ubuntu/lab7_work/verify_zip/code'"
+  ],
+  "unit_rc_in_pure_source_zip": 1,
+  "unit_note": "test_lab*_artifacts checks full-repo README.md/doc/course-config excluded from pure-source ZIP; full repo baseline/unit.log ran 24 tests OK.",
+  "unit_tail": [
+    "AssertionError: False is not true : /home/ubuntu/lab7_work/verify_zip/doc/lab3/README.md",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 24 tests in 0.017s",
+    "",
+    "FAILED (failures=4, errors=6, skipped=1)"
+  ],
+  "banner_rc": 0,
+  "banner_out": "[ok] 形状校验通过(sid=2024302111427, 协议2)。注意:最终验收还会将你的内核实跑输出与此文件逐字节比对,请确保二者一致。",
+  "rebuilt_kernel_sha256": "d5d68e32fed802600fd0dd8500c136a2a0fd8cd5cc0b4bb1cb90c240bc0add41",
+  "rebuilt_fs_img_sha256": "63b357b37e986337b5d22439f6936343c3213d63344cdf97439c2a122a516d03",
+  "lab6_verify_rc": 0,
+  "lab6_verify": [
+    "[ok] disk ELF boot",
+    "[ok] fstest: FSTEST PASS",
+    "[ok] fsstress: T1 PASS",
+    "[ok] echo hi: T5-3 PASS",
+    "[ok] stage 0: OLD-CONTENT",
+    "[ok] stage 1: OLD-CONTENT",
+    "[ok] stage 2: OLD-CONTENT",
+    "[ok] stage 3: STAGE-3-COMMITTED",
+    "[ok] stage 4: STAGE-4-COMMITTED",
+    "[ok] stage 5: STAGE-5-COMMITTED",
+    "[ok] all six reset/recovery stages; UART /home/ubuntu/lab7_work/verify_zip/code/lab6-qemu.log"
+  ]
+}
