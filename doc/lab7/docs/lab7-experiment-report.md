@@ -53,11 +53,22 @@
 
 进入日志层后，`begin_op()`（`log.c:14`）检查 `log.lh.n + (log.outstanding + 1) * OP_MAX_BLOCKS <= 8` 准入条件，`writei()` 通过 `copyin()` 读入用户缓冲，更新脏块后由 `log_write()` 首次记录并执行 `bpin(b)`。若 `bread()` 缓存失命中，则由 `virtio_disk_rw(b, 0)` 递交 3 描述符 DMA 链并调用 `proc_sleep(b, &disk.vdisk_lock)` 让渡 CPU，待 PLIC IRQ1 中断注入后由 `virtio_disk_intr()` 唤醒。最后 `end_op()` 在活跃计数归零时触发 `commit()`（`log.c:16`），依次写日志数据块、写非零提交头 `head(1)`、`install(0)` 写回原位盘块并解除 `bunpin(d)`，再清零日志头；`usertrapret()` 切回用户页表并借 `tf->a0` 返回写入字节数。
 
+*表 3  运行态 `fork` 写穿 COW 与 WAL 落盘六阶段跨层状态迁移速查*
+
+| 阶段 | 触发事件与特权级 | 核心调用接口与源码锚点 | 状态变更与关键不变量 |
+| :---: | --- | --- | --- |
+| ① | 写共享页缺页 / `ecall 16` · U→S | `uservec` → `usertrap` (`trap.c`) | 关中断保存 31 寄存器与 `sepc` 至 `TRAPFRAME` |
+| ② | `scause=15` 写时复制 · S | `cow_alloc` (`vm.c:357`) | `ref==1` 恢复 `PTE_W`；`ref>1` 拷贝并执行 `sfence.vma` |
+| ③ | 大写请求切分与准入 · S | `filewrite` (`file.c:164`) · `begin_op` | 单片 `<=2048 B`；满足 `lh.n+(out+1)*8<=8` |
+| ④ | 缓存修改与钉扎 · S | `writei` → `log_write` (`log.c:15`) | 首次登记入 `log.lh.block[]` 并执行 1 次 `bpin(b)` |
+| ⑤ | 失命中异步磁盘 I/O · S | `virtio_disk_rw` · `virtio_disk_intr` | 3 描述符 DMA 休眠让渡 CPU，PLIC IRQ1 唤醒 |
+| ⑥ | 四步提交与返回 · S→U | `commit` (`log.c:16`) · `userret` | 写日志 → `head(1)` → `install(0)` → 清零 `head` |
+
 # 二、个性化参数全学期设计落点
 
-学号 `2024302111427` 的全局学号宏及 Lab1 至 Lab6 共 15 个个性化参数合计 16 项宏定义，均收敛定义在 `code/kernel/course_sid.h` 第 5 至 21 行，并与 `course-config/student-parameters.txt` 严格一致。表 3 完整汇总各参数的取值逻辑、实现锚点、边界约束及跨模块协同关系。
+学号 `2024302111427` 的全局学号宏及 Lab1 至 Lab6 共 15 个个性化参数合计 16 项宏定义，均收敛定义在 `code/kernel/course_sid.h` 第 5 至 21 行，并与 `course-config/student-parameters.txt` 严格一致。表 4 完整汇总各参数的取值逻辑、实现锚点、边界约束及跨模块协同关系。
 
-*表 3  学号 `2024302111427` 全学期 16 项个性化参数设计落点与实测表现*
+*表 4  学号 `2024302111427` 全学期 16 项个性化参数设计落点与实测表现*
 
 | 实验 | 参数宏与取值 | 课程公式与设计意图 | 内核源码位置 | 边界约束与实测表现 |
 | --- | --- | --- | --- | --- |
@@ -84,7 +95,7 @@
 
 # 三、全学期 3 个真实疑难缺陷复盘
 
-在 Lab2 至 Lab4 演进周期内，本仓库暴露并修复了三起具有典型隐蔽性的真实内核缺陷（均与 Lab7 题目 `F11` 不重复），汇总对照见表 4。以下基于各修复提交与其直接父提交，在独立只读源码快照上复现父提交故障并对照修复结果，梳理无 GDB 定位思路与工程防范规范。
+在 Lab2 至 Lab4 演进周期内，本仓库暴露并修复了三起具有典型隐蔽性的真实内核缺陷（均与 Lab7 题目 `F11` 不重复），汇总对照见表 5。以下基于各修复提交与其直接父提交，在独立只读源码快照上复现父提交故障并对照修复结果，梳理无 GDB 定位思路与工程防范规范。
 
 ## 3.1 Lab2 串口覆盖计数失衡与外设中断偏移
 
@@ -137,7 +148,7 @@ release(&p->lock);
 
 **修复与防范：** 重构链接段序与唤醒临界区后，重跑输出 `policy_before = 20:60`、`after = 60:20` 与 `PASS: policychange`。规范要求：扁平无头加载二进制的入口布局须由链接脚本硬性约束，进程状态跃迁全程不可脱离对象持锁保护。
 
-*表 4  全学期三项真实开发提交缺陷无 GDB 排查对照汇总*
+*表 5  全学期三项真实开发提交缺陷无 GDB 排查对照汇总*
 
 | 阶段与提交 | 修复前异常表现 | 无 GDB 实证与根因 | 修复措施与结果 | 防范规范 |
 | --- | --- | --- | --- | --- |
@@ -147,17 +158,19 @@ release(&p->lock);
 
 ![图 4 三起真实开发缺陷父子提交对比与核心修复机制映射](../images/fig3b-part3-defects.png)
 
+> **三起历史缺陷共性防线**：Lab2 环形缓冲覆写与换行计数同步回滚、校验 PLIC 偏移 ｜ Lab3 跨多级页表事务显式标记所有权并专项测越界 OOM/带堆 fork ｜ Lab4 扁平入口由链接段规则钉死、状态跃迁全程持锁
+
 # 四、工程实践反思与取舍总结
 
 ## 4.1 Git 版本演化与故障定位体验
 
-课程远程仓库 `https://github.com/hoyuand/2024302111427` 的稳定内核基线锁定在 `e150d45`，远程 `origin` 为 `2024302111427.git`。至 Lab6 归档为止，仓库累计沉淀 44 次有效增量提交与 20 个历史标签（含 `lab0`、`lab0-v2`、`lab0-submit` 至 `lab6-submit`，另新打归档标签 `lab1-6-final`）；期间曾开辟 `codex/lab4` 特性分支隔离调度重构试验，验证稳定后平滑并入主干，完整演进脉络见图 5 与表 5。
+课程远程仓库 `https://github.com/hoyuand/2024302111427` 的稳定内核基线锁定在 `e150d45`，远程 `origin` 为 `2024302111427.git`。至 Lab6 归档为止，仓库累计沉淀 44 次有效增量提交与 20 个历史标签（含 `lab0`、`lab0-v2`、`lab0-submit` 至 `lab6-submit`，另新打归档标签 `lab1-6-final`）；期间曾开辟 `codex/lab4` 特性分支隔离调度重构试验，验证稳定后平滑并入主干，完整演进脉络见图 5 与表 6。
 
 ![图 5 15 周 Git 演进分支、里程碑标签与核心实测指标图](../images/fig4-git-timeline.png)
 
 贯穿 15 周迭代与上述三次父子提交回溯的最大工程体会，在于细粒度可编译提交与只读历史快照回放的协同价值。每次机制增改后保持工作区洁净并绑定提交节点，出现复杂表象时无需通读全库，依据 `git show` 核对变更边界或借助 `git bisect` 对数级收敛问题引入节点，即可迅速锁定逻辑缺陷。进入 Lab7 后，仓库进一步执行主干只读维护、独立工作树注入复现宏，并使用 `git archive --format=zip` 净导 118 项纯源码交付包，杜绝调试代码与临时镜像污染提交版。
 
-*表 5  仓库关键里程碑标签与分支演进记录*
+*表 6  仓库关键里程碑标签与分支演进记录*
 
 | 里程碑阶段 | 标签与分支锚点 | 提交哈希与日期 | 核心架构演进内容 |
 | --- | --- | --- | --- |
@@ -171,9 +184,9 @@ release(&p->lock);
 
 ## 4.2 单核基线与双核并发锁权衡
 
-本教学内核基于课程单核约定构建，`CPUS=1`，维护唯一运行态指针 `current_proc` 与单一核心数组 `cpus[0]`。在此模型下，自旋锁 `acquire()` 与 `release()` 退化为关中断保护临界区与嵌套计数 `noff` 管理，工程复杂度主要集中在避免中断重入造成掉唤醒以及维持磁盘长休眠通道上的单调偏序锁纪律。若向双核 `CPUS=2` 扩展，现有诸多依赖单核互斥的结构都将转化为显式并发瓶颈或死锁风险，具体对比见表 6。权衡来看，单核设计以放弃多核并行吞吐为代价，换取页表与块缓存全局协调的低心智复杂度与强确定性。
+本教学内核基于课程单核约定构建，`CPUS=1`，维护唯一运行态指针 `current_proc` 与单一核心数组 `cpus[0]`。在此模型下，自旋锁 `acquire()` 与 `release()` 退化为关中断保护临界区与嵌套计数 `noff` 管理，工程复杂度主要集中在避免中断重入造成掉唤醒以及维持磁盘长休眠通道上的单调偏序锁纪律。若向双核 `CPUS=2` 扩展，现有诸多依赖单核互斥的结构都将转化为显式并发瓶颈或死锁风险，具体对比见表 7。权衡来看，单核设计以放弃多核并行吞吐为代价，换取页表与块缓存全局协调的低心智复杂度与强确定性。
 
-*表 6  单核 `CPUS=1` 与双核 `CPUS=2` 并发锁的工程权衡*
+*表 7  单核 `CPUS=1` 与双核 `CPUS=2` 并发锁的工程权衡*
 
 | 设计维度 | 当前 `CPUS=1` 单核基线 | 迈向 `CPUS=2` 多核改造与开销 |
 | --- | --- | --- |
@@ -183,11 +196,11 @@ release(&p->lock);
 
 ## 4.3 全系统回归验证与后续演进
 
-基于稳定基线 `e150d45` 及据此导出的纯源码归档 `lab1-6-2024302111427.zip`（`128,374 B`），我们在 WSL2 环境通过 `make -C code -n qemu` 确认单核形态后完成全周期回归测试。图 6 直观展示了 Lab4 步长调度比例与 Lab5 COW 拷贝预算的实测结果，汇总验收数据列于表 7。24 项全仓库单测在完整代码库中运行 `0.054 s` 全数 `OK`；纯源码解压目录复建 `fs.img` 与基线哈希完全一致，并一次性通过 `verify_lab6_qemu.py`。
+基于稳定基线 `e150d45` 及据此导出的纯源码归档 `lab1-6-2024302111427.zip`（`128,374 B`），我们在 WSL2 环境通过 `make -C code -n qemu` 确认单核形态后完成全周期回归测试。图 6 直观展示了 Lab4 步长调度比例与 Lab5 COW 拷贝预算的实测结果，汇总验收数据列于表 8。24 项全仓库单测在完整代码库中运行 `0.054 s` 全数 `OK`；纯源码解压目录复建 `fs.img` 与基线哈希完全一致，并一次性通过 `verify_lab6_qemu.py`。
 
 ![图 6 Lab4 步长调度实测份额与 Lab5 COW 拷贝次数预算对比](../images/fig5-regression-metrics.png)
 
-*表 7  稳定基线 `e150d45` 与纯源码归档全系统回归验收汇总*
+*表 8  稳定基线 `e150d45` 与纯源码归档全系统回归验收汇总*
 
 | 验证项目 | 执行命令与条件 | 关键实测结果 · 退出码均为 `0` |
 | --- | --- | --- |
@@ -196,9 +209,9 @@ release(&p->lock);
 | Lab4–Lab5 回归 | `verify_lab4_qemu.py`<br/>`verify_lab5_qemu.py` 9 项测例 | `abi=10`、`sleep_wait=9021610`、`bench 10999`、`stride 75:225`、`policychange 20:60→60:20`；COW 9 项与预算 195 降级全过 |
 | Lab6 与 ZIP 复建 | `verify_lab6_qemu.py` 与 `--selftests`<br/>`lab1-6-2024302111427.zip` 解压重编 | `fstest`、`fsstress`、`Stage 0–5` 全通；自测 `victim=1901, slots=11, pin-cap=8`；ZIP 118 文件同哈希且 QEMU `rc=0` |
 
-面向后续演进，系统有三处高价值优化方向：第一，为 `bio.c` 的单调无衰减 LFU 计数增设定期右移衰减位或引入 CLOCK-Pro，防止偶发高频块长期固化占槽；第二，将 `LAB6_BUF_SLOTS` 扩至 32 以上后在 `begin_op()` 开放组提交，使多个非冲突小写进程共享一次 `head(1)` 同步延迟；第三，将 `vm.c` 全局静态事务日志 `MAP_TRACK_MAX` 与局部页表保护绑定至进程地址空间或每核结构，为无锁化 SMP 扩展消除障碍。具体实施优先级与预期权衡列于表 8。
+面向后续演进，系统有三处高价值优化方向：第一，为 `bio.c` 的单调无衰减 LFU 计数增设定期右移衰减位或引入 CLOCK-Pro，防止偶发高频块长期固化占槽；第二，将 `LAB6_BUF_SLOTS` 扩至 32 以上后在 `begin_op()` 开放组提交，使多个非冲突小写进程共享一次 `head(1)` 同步延迟；第三，将 `vm.c` 全局静态事务日志 `MAP_TRACK_MAX` 与局部页表保护绑定至进程地址空间或每核结构，为无锁化 SMP 扩展消除障碍。具体实施优先级与预期权衡列于表 9。
 
-*表 8  后续架构演进优化优先级与工程权衡*
+*表 9  后续架构演进优化优先级与工程权衡*
 
 | 优先级 | 优化目标模块 | 核心改动方案 | 预期收益与权衡代价 |
 | :---: | --- | --- | --- |
@@ -222,11 +235,11 @@ release(&p->lock);
 
 排查遵循“先验稳定基线 → 单变量对照 → 排除竞争假设”的闭环流程。在未经任何修改的稳定提交 `e150d45` 上连续施加 5 轮 `fsstress`、12 文件高重复覆写 `f11probe absorb` 及 3 轮 10 并发混合读写 `f11probe conc`，结果全部 PASS（返回 `T1 PASS: concurrent rw + link/unlink consistent`、`F11PROBE-ABSORB PASS files=12` 与 `F11PROBE-CONC PASS workers=10`）。挂载只读计数探针 `-DL7_TRACE_PRESSURE` 的对照组 `stable_probed` 观测显示，高压期间单事务固定块上限 `pins <= 4`、最低剩余空闲槽 `free >= 7`，每次 `commit()` 收尾稳态归零为 `slots=11 free=11 busy=0 dirty=0 refs=0`。由此确证稳定基线已内建防护，以下通过隔离树单变量注入验证防护链路有效性并排除误判假设。
 
-**表象 A 假设排除：**（`bget: no buffers`）汇总见表 9。假设 `H-A1` 怀疑 11 槽容量本身不足，但 `stable_probed` 保留限流前提下全部负载零错通过且收尾 `refs=0`，据此排除 `H-A1`。假设 `H-A2` 注入 `LAB7_REPRO_UNTHROTTLED_CAP`（`LOG_PIN_CAP=27`、`OP_MAX_BLOCKS=10`）：单线程主导的 `fsstress` 3/3 偶发通过，但并发写 `f11probe multi` 第 1 轮在 `seq=14` 聚集 11 个独立脏块（`n=11, pins=11, absorbed=17, cap=27`），占满全部 11 槽且 `free=0`，后续 `bread()` 崩溃于 `panic: bget: no buffers`（第 2、3 轮未凑足 11 块未崩）。假设 `H-A3` 开启 `LAB7_REPRO_DUP_BPIN` 取消同块吸收去重：`fsstress` 3/3 未崩出，但高频复写 `f11probe absorb` 3/3 必崩，自 `seq=1` 逐轮泄漏引用至 `seq=16` 后耗尽周转槽，瞬时 `refs=21, free=0`，`SLOT[8] blk=31` 累积 `ref=11`。
+**表象 A 假设排除：**（`bget: no buffers`）汇总见表 10。假设 `H-A1` 怀疑 11 槽容量本身不足，但 `stable_probed` 保留限流前提下全部负载零错通过且收尾 `refs=0`，据此排除 `H-A1`。假设 `H-A2` 注入 `LAB7_REPRO_UNTHROTTLED_CAP`（`LOG_PIN_CAP=27`、`OP_MAX_BLOCKS=10`）：单线程主导的 `fsstress` 3/3 偶发通过，但并发写 `f11probe multi` 第 1 轮在 `seq=14` 聚集 11 个独立脏块（`n=11, pins=11, absorbed=17, cap=27`），占满全部 11 槽且 `free=0`，后续 `bread()` 崩溃于 `panic: bget: no buffers`（第 2、3 轮未凑足 11 块未崩）。假设 `H-A3` 开启 `LAB7_REPRO_DUP_BPIN` 取消同块吸收去重：`fsstress` 3/3 未崩出，但高频复写 `f11probe absorb` 3/3 必崩，自 `seq=1` 逐轮泄漏引用至 `seq=16` 后耗尽周转槽，瞬时 `refs=21, free=0`，`SLOT[8] blk=31` 累积 `ref=11`。
 
 在崩溃组 `multi_r1`（438 行中断日志、94 次 `async=0`）与 `absorb_r1` 的 `-d int` 跟踪中，崩溃前同步陷入均为正常 `cause=0x0000000000000008` `user_ecall`，无缺页或非法访存硬件异常 EPC。用对应镜像配合 `objdump -d` 与 `addr2line` 反查唯一调用指令 `0x8000315c: jal <panic>`，在临时树定位至 `bget()` 第 47 行及内联调用方 `bread()` 第 60 行，严格对应归档源码 `code/kernel/bio.c:23` 与 `bio.c:32`。
 
-*表 9  表象 A 单变量对照组复现与反查实证*
+*表 10  表象 A 单变量对照组复现与反查实证*
 
 | 对照组 | 单变量实验条件 | `fsstress` | `absorb` | `multi` | 核心串口观测与反查判据 |
 | --- | --- | :---: | :---: | :---: | --- |
@@ -235,11 +248,11 @@ release(&p->lock);
 | `repro_dup_bpin` | 取消吸收去重<br/>并重复 `bpin` | 3/3 PASS | 3/3 崩溃 | — | `refs` 泄漏至 21，`blk=31 ref=11`，`0x8000315c` 必崩 |
 | `pressure_restored` | 撤销故障宏<br/>恢复基线保护 | — | 3/3 PASS | 3/3 PASS | 6/6 全通，提交后引用与脏标记均归零 |
 
-**表象 B 假设排除：**（`Stage 1/2` 断电数据撕裂）汇总见表 10。首先排除 `H-B1`（日志写顺序颠倒）：提前写非零提交头 `head(1)` 后，重启时 `initlog()` 误读 `header.n=2` 并重放残块破坏 `dinode.type`，`cat crashfile` 崩于 `panic: ilock: no type` 且 `size=0`，与表象 B 不符。其次排除 `H-B2`（仅去除 `bpin` 即可自然撕裂）：在无额外干扰及 4 轮顺序泛扫下 12 组复测均保持 `OLD-CONTENT` 12 B，因新写块 `blk=233` 频次达 `freq >= 2`，浅扫冷块仅有 `freq=1`，LFU 淘汰器仅轮替冷块而令温脏块巧合留存至断电。
+**表象 B 假设排除：**（`Stage 1/2` 断电数据撕裂）汇总见表 11。首先排除 `H-B1`（日志写顺序颠倒）：提前写非零提交头 `head(1)` 后，重启时 `initlog()` 误读 `header.n=2` 并重放残块破坏 `dinode.type`，`cat crashfile` 崩于 `panic: ilock: no type` 且 `size=0`，与表象 B 不符。其次排除 `H-B2`（仅去除 `bpin` 即可自然撕裂）：在无额外干扰及 4 轮顺序泛扫下 12 组复测均保持 `OLD-CONTENT` 12 B，因新写块 `blk=233` 频次达 `freq >= 2`，浅扫冷块仅有 `freq=1`，LFU 淘汰器仅轮替冷块而令温脏块巧合留存至断电。
 
 最终由 `H-B3` 完成真实复现闭环：在 `LAB7_REPRO_UNPINNED_WAL` 下，于写日志后、提交头前高频读取 6 个常驻块各 10 轮以抬高 `freq >= 10`，再用 3 个冷块循环冲刷剩余槽位。串口立即捕获 `L7 EVICT-DIRTY blk=233 freq=1` 与 `L7 BWRITE-HOME blk=233`；重启后 `WAL recover header.n=0`，`cat crashfile` 在 `Stage 1` 与 `Stage 2` 分别 2/2 读出截断半写 `STAGE-1-COMM`（`53544147452d312d434f4d4d`）与 `STAGE-2-COMM`（`53544147452d322d434f4d4d`），长度均为 12 B。作为阳性对照，`Stage 3` 断电 2/2 完整恢复 18 B `STAGE-3-COMMITTED`；恢复原生 `bpin` 后同高压下 `Stage 1/2` 四次复位均保持 `OLD-CONTENT`。
 
-*表 10  表象 B 提交前复位撕裂竞争假设对照与离线磁盘检验*
+*表 11  表象 B 提交前复位撕裂竞争假设对照与离线磁盘检验*
 
 | 对照组 · Stage 1/2 | `bpin` 与 LFU 压力 | 重启头 | `cat crashfile` 实测 | 离线原块检验与结论 |
 | --- | --- | :---: | --- | --- |
@@ -291,9 +304,9 @@ $$LOG_PIN_CAP = min(LAB6_BUF_SLOTS − 3, LAB6_LOG_BLOCKS) = min(11 − 3, 27) =
 
 ## 4. 修复方案与设计权衡
 
-经对照纯源码归档 `lab1-6-2024302111427.zip` 与主干提交 `e150d45` 核查，本人稳定代码已完整部署上述防呆保护机制，主干无需新增补丁，全部临时探针与故障注入均已剥离且 `git status` 洁净。核心防护锚点汇总于表 11 与以下短代码片段：
+经对照纯源码归档 `lab1-6-2024302111427.zip` 与主干提交 `e150d45` 核查，本人稳定代码已完整部署上述防呆保护机制，主干无需新增补丁，全部临时探针与故障注入均已剥离且 `git status` 洁净。核心防护锚点汇总于表 12 与以下短代码片段：
 
-*表 11  稳定基线 `e150d45` 内建防护源码清单*
+*表 12  稳定基线 `e150d45` 内建防护源码清单*
 
 | 防护机制 | 归档源码精确位置 | 关键实现与不变式保护作用 |
 | --- | --- | --- |
@@ -321,11 +334,11 @@ if (v->valid && v->dirty) { release(&bc.lock); acquiresleep(&v->lock); bwrite(v)
 
 ## 5. 回归测试验证
 
-撤除隔离树临时故障开关并切换回洁净主干 `e150d45` 后，在相同单核 QEMU `virt` 环境下使用独立复制镜像副本完成回归对照与纯源码归档再构建验收，结果汇总于表 12。恢复防护后的 `pressure_restored` 组在此前触发崩溃的两套压力负载下连续 6/6 通过，提交收尾恒定回归 `free=11, refs=0`。在完全一致的 `6×10+3` 高压定向 LFU 复位下，`wal_restored_torn` 组 `Stage 1/2` 共 4/4 维持 `header.n=0` 并读出完好 `OLD-CONTENT`，`Stage 3` 阳性组 2/2 恢复 `STAGE-3-COMMITTED`。
+撤除隔离树临时故障开关并切换回洁净主干 `e150d45` 后，在相同单核 QEMU `virt` 环境下使用独立复制镜像副本完成回归对照与纯源码归档再构建验收，结果汇总于表 13。恢复防护后的 `pressure_restored` 组在此前触发崩溃的两套压力负载下连续 6/6 通过，提交收尾恒定回归 `free=11, refs=0`。在完全一致的 `6×10+3` 高压定向 LFU 复位下，`wal_restored_torn` 组 `Stage 1/2` 共 4/4 维持 `header.n=0` 并读出完好 `OLD-CONTENT`，`Stage 3` 阳性组 2/2 恢复 `STAGE-3-COMMITTED`。
 
 主干 `-DLAB6_SELFTEST` 自测全部通过；从洁净目录解压不含任何 `LAB7_REPRO` 宏的纯源码档案 `lab1-6-2024302111427.zip` 共 118 个文件，重新编译零警告，生成 `fs.img` 哈希与基线 `63b357b3...a516d03` 完全一致，并一次性通过 `check_expect.py` 与 `verify_lab6_qemu.py`（退出码 `0`）。前序核心回归亦全部通过：`cowpair` 实测 `copies delta = 2`、`bench` 实测 `avg_fork_wait = 10999`、控制台交互 `lab2-*.script` 四组失败 0 条。遵照 `entry.S:26-29` 从核停在 `wfi` 与 `Makefile:94` 固定 `-smp 1` 的单核基线现实，全部结论仅针对 `CPUS=1` 条件，不申请双核 `-smp 2` 加分，也不外推声明多核支持。
 
-*表 12  Lab7 F11 恢复基线保护与纯源码归档回归验证汇总*
+*表 13  Lab7 F11 恢复基线保护与纯源码归档回归验证汇总*
 
 | 回归阶段 | 测试负载与运行条件 | 连续轮数 | 实测对照结果与状态 |
 | --- | --- | :---: | --- |
@@ -334,6 +347,17 @@ if (v->valid && v->dirty) { release(&bc.lock); acquiresleep(&v->lock); bwrite(v)
 | 压力注入撤销对照<br/>`pressure_restored` | 恢复 `LOG_PIN_CAP=8` 与吸收去重<br/>重跑 `absorb` 与 `multi` | 各 3 轮<br/>共 6 轮 | 6/6 PASS（注入前曾 1/3 与 3/3 崩溃）；收尾 `free=11, refs=0` |
 | WAL 注入撤销对照<br/>`wal_restored_torn` | 恢复 `bpin` 与 `bunpin`<br/>同条件 `6×10+3` LFU 高压 | Stage 1×2<br/>2×2 · 3×2 | Stage 1/2 4/4 保持 `OLD-CONTENT` 12 B；Stage 3 2/2 恢复 18 B |
 | 纯源码 ZIP 解压重验 | 解压 118 文件洁净重编<br/>`check_expect.py` · `verify_lab6_qemu.py` | 1 轮端到端 | 编译零警告；`fs.img` 同哈希；Stage 0–5 全 PASS `rc=0` |
+
+*表 14  可核验实测证据与仓库归档文件对照索引（`doc/lab7/evidence/`）*
+
+| 证据类别 | 归档索引与原始记录文件 | 对应提交 / 镜像 / 校验锚点 | 复核内容与退出结果 |
+| --- | --- | --- | --- |
+| 环境与基线 | `environment.txt` · `commit.txt`<br/>`qemu-command.txt` | `e150d45` (`lab1-6-final`)<br/>QEMU `8.2.2` · `-smp 1` | WSL2/GCC 版本、现代 VirtIO 参数、`git diff --check` 为 `0` |
+| 构建与单测 | `build-sha256.txt` · `banner.txt`<br/>`unit.txt` · `source_line_index.txt` | `fs.img` `63b357b3...a516d03`<br/>Banner `294 B [chk=3981]` | 编译零警告；24 项单测全 PASS；归档源码行号基准 |
+| 纯源码 ZIP | `zip_verify.json`<br/>`lab1-6-2024302111427.zip` | 118 项 · `128,374 B`<br/>`b8eda0b8...cccd1ab75` | 洁净目录重编零错误、重构 `fs.img` 同哈希、`rc=0` |
+| 表象 A 实证 | `bread_addr2line.json`<br/>`f11_experiment_summary.json` | `0x8000315c` → `bio.c:23, 32`<br/>`cause=0x8` `user_ecall` | `stable_probed`、`H-A2 1/3`、`H-A3 3/3` 与恢复 `6/6 PASS` |
+| 表象 B 实证 | `wal_lfu4_summary.json`<br/>`wal_torn_summary.json` | `inode #25` `blk=31`<br/>`data blk=233` (`freq=1`) | 排除 `H-B1/B2`；`H-B3 4/4` 半写；恢复原生 `bpin 4/4` 一致 |
+| 回归与历史 | `regressions_summary.json`<br/>`history_extra.json` | `6ae700cb` / `313879c8`<br/>`be314e93` 父子提交 | Lab1–Lab5 回归全过；3 例历史缺陷无 GDB 复核 |
 
 ## 真实性承诺与签名
 
