@@ -1,98 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="526" viewBox="0 0 1080 526" font-family='"Noto Sans SC", "Microsoft YaHei", sans-serif'>
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="540" viewBox="0 0 1090 540" font-family='"Noto Sans SC", "Microsoft YaHei", sans-serif'>
   <defs>
-    <marker id="arr-ink" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3E4C5E"/>
+    <marker id="arr-ink" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#475569"/>
     </marker>
-    <marker id="arr-sl" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#4A6A88"/>
+    <marker id="arr-sl" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3B6285"/>
     </marker>
-    <marker id="arr-sg" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#497568"/>
+    <marker id="arr-sg" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3D7263"/>
     </marker>
-    <marker id="arr-br" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#9E554F"/>
+    <marker id="arr-oc" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#8D6E3E"/>
     </marker>
-    <marker id="arr-oc" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#8F7347"/>
+    <marker id="arr-br" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#9B4D46"/>
     </marker>
+    <pattern id="hatch-br" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F9EFEE"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#9B4D46" stroke-width="1.0" stroke-opacity="0.32"/>
+    </pattern>
+    <pattern id="hatch-gray" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F8FAFC"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#94A3B8" stroke-width="0.9" stroke-opacity="0.45"/>
+    </pattern>
   </defs>
-  <rect width="1080" height="526" fill="#FFFFFF"/>
+  <rect width="1090" height="540" fill="#FFFFFF"/>
 
-<text x="16" y="21" font-size="10.6" font-weight="700" fill="#1B2430">(a) 冷启动引导至用户 Shell · M-Mode → S-Mode → U-Mode</text>
-<rect x="16" y="30" width="182" height="46" rx="3" fill="#F4F6F9" stroke="#334155" stroke-width="0.95"/>
-  <text x="107.0" y="49.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B2430">_entry</text>
-  <text x="107.0" y="65.5" text-anchor="middle" font-size="8.8" fill="#3E4C5E">hart 0 · 12 KiB 引导栈</text>
-<line x1="198" y1="53" x2="216" y2="53" stroke="#3E4C5E" stroke-width="1.3" marker-end="url(#arr-ink)"/>
-<rect x="218" y="30" width="186" height="46" rx="3" fill="#F7F3EB" stroke="#8F7347" stroke-width="0.95"/>
-  <text x="311.0" y="49.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#543F1E">start [M]</text>
-  <text x="311.0" y="65.5" text-anchor="middle" font-size="8.8" fill="#3E4C5E">PMP 全开 · TICK=3 · mret</text>
-<line x1="404" y1="53" x2="422" y2="53" stroke="#3E4C5E" stroke-width="1.3" marker-end="url(#arr-ink)"/>
-<rect x="424" y="30" width="206" height="46" rx="3" fill="#EDF2F7" stroke="#4A6A88" stroke-width="0.95"/>
-  <text x="527.0" y="49.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#203A52">main [S]</text>
-  <text x="527.0" y="65.5" text-anchor="middle" font-size="8.8" fill="#3E4C5E">横幅 chk=3981 · VM 与磁盘</text>
-<line x1="630" y1="53" x2="648" y2="53" stroke="#3E4C5E" stroke-width="1.3" marker-end="url(#arr-ink)"/>
-<rect x="650" y="30" width="200" height="46" rx="3" fill="#ECF4F1" stroke="#497568" stroke-width="0.95"/>
-  <text x="750.0" y="49.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F443A">forkret</text>
-  <text x="750.0" y="65.5" text-anchor="middle" font-size="8.8" fill="#3E4C5E">initlog · 打开控制台</text>
-<line x1="850" y1="53" x2="868" y2="53" stroke="#3E4C5E" stroke-width="1.3" marker-end="url(#arr-ink)"/>
-<rect x="870" y="30" width="194" height="46" rx="3" fill="#F2F0F7" stroke="#6A6182" stroke-width="0.95"/>
-  <text x="967.0" y="49.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#38304D">exec /sh → sret</text>
-  <text x="967.0" y="65.5" text-anchor="middle" font-size="8.8" fill="#3E4C5E">DUMP-PAGETABLE · sh&gt;</text>
-<line x1="16" y1="92" x2="1064" y2="92" stroke="#D6DCE5" stroke-width="0.9"/>
-<text x="16" y="111" font-size="10.6" font-weight="700" fill="#1B2430">(b) 运行态 fork 写穿 COW 并经 VFS / WAL / VirtIO DMA 落盘</text>
-<rect x="16" y="122" width="176" height="38" rx="3" fill="#F2F0F7" stroke="#6A6182" stroke-width="1.0"/>
-<text x="104.0" y="138" text-anchor="middle" font-size="10.4" font-weight="700" fill="#38304D">U-Mode 进程</text>
-<text x="104.0" y="152" text-anchor="middle" font-size="8.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">sh / child</text>
-<line x1="104.0" y1="160" x2="104.0" y2="512" stroke="#D6DCE5" stroke-width="1.15" stroke-dasharray="4,3"/>
-<rect x="234" y="122" width="176" height="38" rx="3" fill="#F7F3EB" stroke="#8F7347" stroke-width="1.0"/>
-<text x="322.0" y="138" text-anchor="middle" font-size="10.4" font-weight="700" fill="#543F1E">Trap 与调度</text>
-<text x="322.0" y="152" text-anchor="middle" font-size="8.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">trap / proc</text>
-<line x1="322.0" y1="160" x2="322.0" y2="512" stroke="#D6DCE5" stroke-width="1.15" stroke-dasharray="4,3"/>
-<rect x="452" y="122" width="176" height="38" rx="3" fill="#ECF4F1" stroke="#497568" stroke-width="1.0"/>
-<text x="540.0" y="138" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1F443A">虚存 / COW</text>
-<text x="540.0" y="152" text-anchor="middle" font-size="8.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">vm / kalloc</text>
-<line x1="540.0" y1="160" x2="540.0" y2="512" stroke="#D6DCE5" stroke-width="1.15" stroke-dasharray="4,3"/>
-<rect x="670" y="122" width="176" height="38" rx="3" fill="#EDF2F7" stroke="#4A6A88" stroke-width="1.0"/>
-<text x="758.0" y="138" text-anchor="middle" font-size="10.4" font-weight="700" fill="#203A52">VFS / WAL</text>
-<text x="758.0" y="152" text-anchor="middle" font-size="8.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">file / fs / log</text>
-<line x1="758.0" y1="160" x2="758.0" y2="512" stroke="#D6DCE5" stroke-width="1.15" stroke-dasharray="4,3"/>
-<rect x="888" y="122" width="176" height="38" rx="3" fill="#F4F6F9" stroke="#334155" stroke-width="1.0"/>
-<text x="976.0" y="138" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1B2430">块缓存 / VirtIO</text>
-<text x="976.0" y="152" text-anchor="middle" font-size="8.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">bio / disk</text>
-<line x1="976.0" y1="160" x2="976.0" y2="512" stroke="#D6DCE5" stroke-width="1.15" stroke-dasharray="4,3"/>
-<rect x="442.3" y="267.5" width="194.4" height="12.5" fill="#FFFFFF"/>
-<rect x="485.8" y="463.5" width="109.4" height="12.5" fill="#FFFFFF"/>
-<rect x="98.0" y="174" width="12" height="30" rx="1.5" fill="#F2F0F7" stroke="#6A6182" stroke-width="1.0"/>
-<rect x="316.0" y="182" width="12" height="114" rx="1.5" fill="#F7F3EB" stroke="#8F7347" stroke-width="1.0"/>
-<rect x="534.0" y="210" width="12" height="48" rx="1.5" fill="#ECF4F1" stroke="#497568" stroke-width="1.0"/>
-<rect x="752.0" y="276" width="12" height="54" rx="1.5" fill="#EDF2F7" stroke="#4A6A88" stroke-width="1.0"/>
-<rect x="970.0" y="310" width="12" height="58" rx="1.5" fill="#F4F6F9" stroke="#334155" stroke-width="1.0"/>
-<rect x="316.0" y="344" width="12" height="36" rx="1.5" fill="#F7F3EB" stroke="#8F7347" stroke-width="1.0"/>
-<rect x="970.0" y="384" width="12" height="32" rx="1.5" fill="#F4F6F9" stroke="#334155" stroke-width="1.0"/>
-<rect x="752.0" y="390" width="12" height="98" rx="1.5" fill="#EDF2F7" stroke="#4A6A88" stroke-width="1.0"/>
-<rect x="970.0" y="420" width="12" height="42" rx="1.5" fill="#F4F6F9" stroke="#334155" stroke-width="1.0"/>
-<rect x="316.0" y="468" width="12" height="44" rx="1.5" fill="#F7F3EB" stroke="#8F7347" stroke-width="1.0"/>
-<rect x="98.0" y="492" width="12" height="20" rx="1.5" fill="#F2F0F7" stroke="#6A6182" stroke-width="1.0"/>
-<line x1="110.0" y1="190" x2="315.0" y2="190" stroke="#3E4C5E" stroke-width="1.25" marker-end="url(#arr-ink)"/>
-<text x="212.5" y="184.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#3E4C5E">1. 写缺页 15 / write → uservec</text>
-<line x1="328.0" y1="219" x2="533.0" y2="219" stroke="#1F443A" stroke-width="1.25" marker-end="url(#arr-sg)"/>
-<text x="430.5" y="213.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#1F443A">2. cow_alloc + copyin</text>
-<line x1="534.0" y1="248" x2="329.0" y2="248" stroke="#497568" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sg)"/>
-<text x="431.5" y="242.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#497568">3. 映射就绪 · sfence.vma</text>
-<line x1="328.0" y1="284" x2="751.0" y2="284" stroke="#203A52" stroke-width="1.25" marker-end="url(#arr-ink)"/>
-<text x="539.5" y="278.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#203A52">4. filewrite ≤ 2048 B · begin_op 8</text>
-<line x1="764.0" y1="319" x2="969.0" y2="319" stroke="#203A52" stroke-width="1.25" marker-end="url(#arr-ink)"/>
-<text x="866.5" y="313.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#203A52">5. writei → bread · log_write → bpin</text>
-<line x1="970.0" y1="356" x2="329.0" y2="356" stroke="#8F7347" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-oc)"/>
-<text x="649.5" y="350.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#8F7347">6. 失命中 · DMA sleep 让渡 CPU</text>
-<line x1="970.0" y1="396" x2="765.0" y2="396" stroke="#4A6A88" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sl)"/>
-<text x="867.5" y="390.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#4A6A88">7. PLIC IRQ1 · virtio_disk_intr 唤醒</text>
-<line x1="764.0" y1="427" x2="969.0" y2="427" stroke="#203A52" stroke-width="1.25" marker-end="url(#arr-ink)"/>
-<text x="866.5" y="421.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#203A52">8. commit: 写日志 → head 1 → install</text>
-<line x1="970.0" y1="454" x2="765.0" y2="454" stroke="#4A6A88" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sl)"/>
-<text x="867.5" y="448.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#4A6A88">9. bwrite 落盘 · bunpin · 清零 head</text>
-<line x1="752.0" y1="480" x2="329.0" y2="480" stroke="#3E4C5E" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sl)"/>
-<text x="540.5" y="474.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#3E4C5E">end_op 返回写入字节数</text>
-<line x1="316.0" y1="504" x2="111.0" y2="504" stroke="#6A6182" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sl)"/>
-<text x="213.5" y="498.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#6A6182">10. userret · sret 返回 user a0</text>
+<text x="20" y="21" font-size="10.5" font-weight="700" fill="#1E293B">(a) 冷启动引导至用户 Shell · M-Mode → S-Mode → U-Mode</text>
+<rect x="20" y="30" width="180" height="48" rx="3.5" fill="#F1F5F9" stroke="#334155" stroke-width="1.0"/>
+<circle cx="36" cy="46" r="8.2" fill="#334155"/>
+<text x="36" y="49.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="#FFFFFF">1</text>
+<text x="116.0" y="49.5" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1E293B">_entry [M]</text>
+<text x="110.0" y="67" text-anchor="middle" font-size="8.3" fill="#475569">hart 0 · 12 KiB 引导栈</text>
+<line x1="200" y1="54" x2="218" y2="54" stroke="#475569" stroke-width="1.35" marker-end="url(#arr-ink)"/>
+<rect x="220" y="30" width="184" height="48" rx="3.5" fill="#F8F4EC" stroke="#8D6E3E" stroke-width="1.0"/>
+<circle cx="236" cy="46" r="8.2" fill="#8D6E3E"/>
+<text x="236" y="49.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="#FFFFFF">2</text>
+<text x="318.0" y="49.5" text-anchor="middle" font-size="10.0" font-weight="700" fill="#523B17">start [M]</text>
+<text x="312.0" y="67" text-anchor="middle" font-size="8.3" fill="#475569">PMP 全开 · TICK=3 · mret</text>
+<line x1="404" y1="54" x2="422" y2="54" stroke="#475569" stroke-width="1.35" marker-end="url(#arr-ink)"/>
+<rect x="424" y="30" width="206" height="48" rx="3.5" fill="#EEF3F8" stroke="#3B6285" stroke-width="1.0"/>
+<circle cx="440" cy="46" r="8.2" fill="#3B6285"/>
+<text x="440" y="49.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="#FFFFFF">3</text>
+<text x="533.0" y="49.5" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1C3B57">main [S]</text>
+<text x="527.0" y="67" text-anchor="middle" font-size="8.3" fill="#475569">横幅 chk=3981 · VM 与磁盘</text>
+<line x1="630" y1="54" x2="648" y2="54" stroke="#475569" stroke-width="1.35" marker-end="url(#arr-ink)"/>
+<rect x="650" y="30" width="198" height="48" rx="3.5" fill="#EDF5F2" stroke="#3D7263" stroke-width="1.0"/>
+<circle cx="666" cy="46" r="8.2" fill="#3D7263"/>
+<text x="666" y="49.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="#FFFFFF">4</text>
+<text x="755.0" y="49.5" text-anchor="middle" font-size="10.0" font-weight="700" fill="#194236">forkret [S]</text>
+<text x="749.0" y="67" text-anchor="middle" font-size="8.3" fill="#475569">initlog · 打开控制台</text>
+<line x1="848" y1="54" x2="866" y2="54" stroke="#475569" stroke-width="1.35" marker-end="url(#arr-ink)"/>
+<rect x="868" y="30" width="202" height="48" rx="3.5" fill="#F3F1F8" stroke="#625680" stroke-width="1.0"/>
+<circle cx="884" cy="46" r="8.2" fill="#625680"/>
+<text x="884" y="49.2" text-anchor="middle" font-size="8.0" font-weight="700" fill="#FFFFFF">5</text>
+<text x="975.0" y="49.5" text-anchor="middle" font-size="10.0" font-weight="700" fill="#33294D">exec /sh → sret</text>
+<text x="969.0" y="67" text-anchor="middle" font-size="8.3" fill="#475569">DUMP-PAGETABLE · sh&gt;</text>
+<line x1="20" y1="94" x2="1070" y2="94" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="20" y="113" font-size="10.5" font-weight="700" fill="#1E293B">(b) 运行态 fork 写穿 COW 并经 VFS / WAL / VirtIO DMA 落盘</text>
+<rect x="20" y="170" width="1050" height="96" rx="3" fill="#EDF5F2" fill-opacity="0.34" stroke="none"/>
+<rect x="20" y="170" width="4" height="96" rx="1.5" fill="#3D7263" fill-opacity="0.78"/>
+<text x="34" y="221.0" font-size="7.6" font-weight="700" fill="#194236" opacity="0.9">COW 缺页</text>
+<rect x="20" y="270" width="1050" height="68" rx="3" fill="#EEF3F8" fill-opacity="0.34" stroke="none"/>
+<rect x="20" y="270" width="4" height="68" rx="1.5" fill="#3B6285" fill-opacity="0.78"/>
+<text x="34" y="307.0" font-size="7.6" font-weight="700" fill="#1C3B57" opacity="0.9">VFS 事务</text>
+<rect x="20" y="342" width="1050" height="70" rx="3" fill="#F8F4EC" fill-opacity="0.34" stroke="none"/>
+<rect x="20" y="342" width="4" height="70" rx="1.5" fill="#8D6E3E" fill-opacity="0.78"/>
+<text x="34" y="380.0" font-size="7.6" font-weight="700" fill="#523B17" opacity="0.9">DMA 休眠</text>
+<rect x="20" y="416" width="1050" height="110" rx="3" fill="#F3F1F8" fill-opacity="0.34" stroke="none"/>
+<rect x="20" y="416" width="4" height="110" rx="1.5" fill="#625680" fill-opacity="0.78"/>
+<text x="34" y="474.0" font-size="7.6" font-weight="700" fill="#33294D" opacity="0.9">WAL 提交</text>
+<rect x="90" y="124" width="166" height="38" rx="3" fill="#F3F1F8" stroke="#625680" stroke-width="1.0"/>
+<text x="173.0" y="140" text-anchor="middle" font-size="10.0" font-weight="700" fill="#33294D">U-Mode 进程</text>
+<text x="173.0" y="154" text-anchor="middle" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">sh / child</text>
+<line x1="173.0" y1="162" x2="173.0" y2="522" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="290" y="124" width="166" height="38" rx="3" fill="#F8F4EC" stroke="#8D6E3E" stroke-width="1.0"/>
+<text x="373.0" y="140" text-anchor="middle" font-size="10.0" font-weight="700" fill="#523B17">Trap 与调度</text>
+<text x="373.0" y="154" text-anchor="middle" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">trap / proc</text>
+<line x1="373.0" y1="162" x2="373.0" y2="522" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="490" y="124" width="166" height="38" rx="3" fill="#EDF5F2" stroke="#3D7263" stroke-width="1.0"/>
+<text x="573.0" y="140" text-anchor="middle" font-size="10.0" font-weight="700" fill="#194236">虚存 / COW</text>
+<text x="573.0" y="154" text-anchor="middle" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">vm / kalloc</text>
+<line x1="573.0" y1="162" x2="573.0" y2="522" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="690" y="124" width="166" height="38" rx="3" fill="#EEF3F8" stroke="#3B6285" stroke-width="1.0"/>
+<text x="773.0" y="140" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1C3B57">VFS / WAL</text>
+<text x="773.0" y="154" text-anchor="middle" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">file / fs / log</text>
+<line x1="773.0" y1="162" x2="773.0" y2="522" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="890" y="124" width="166" height="38" rx="3" fill="#F1F5F9" stroke="#334155" stroke-width="1.0"/>
+<text x="973.0" y="140" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1E293B">块缓存 / VirtIO</text>
+<text x="973.0" y="154" text-anchor="middle" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">bio / disk</text>
+<line x1="973.0" y1="162" x2="973.0" y2="522" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="476.1" y="272.5" width="192.8" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<rect x="518.9" y="471.5" width="109.3" height="12.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<rect x="167.0" y="178" width="12" height="28" rx="1.5" fill="#F3F1F8" stroke="#625680" stroke-width="1.0"/>
+<rect x="367.0" y="186" width="12" height="114" rx="1.5" fill="#F8F4EC" stroke="#8D6E3E" stroke-width="1.0"/>
+<rect x="567.0" y="214" width="12" height="48" rx="1.5" fill="#EDF5F2" stroke="#3D7263" stroke-width="1.0"/>
+<rect x="767.0" y="280" width="12" height="52" rx="1.5" fill="#EEF3F8" stroke="#3B6285" stroke-width="1.0"/>
+<rect x="967.0" y="314" width="12" height="56" rx="1.5" fill="#F1F5F9" stroke="#334155" stroke-width="1.0"/>
+<rect x="367.0" y="350" width="12" height="34" rx="1.5" fill="#F8F4EC" stroke="#8D6E3E" stroke-width="1.0"/>
+<rect x="967.0" y="386" width="12" height="30" rx="1.5" fill="#F1F5F9" stroke="#334155" stroke-width="1.0"/>
+<rect x="767.0" y="392" width="12" height="102" rx="1.5" fill="#EEF3F8" stroke="#3B6285" stroke-width="1.0"/>
+<rect x="967.0" y="426" width="12" height="42" rx="1.5" fill="#F1F5F9" stroke="#334155" stroke-width="1.0"/>
+<rect x="367.0" y="476" width="12" height="44" rx="1.5" fill="#F8F4EC" stroke="#8D6E3E" stroke-width="1.0"/>
+<rect x="167.0" y="502" width="12" height="20" rx="1.5" fill="#F3F1F8" stroke="#625680" stroke-width="1.0"/>
+<line x1="179.0" y1="194" x2="366.0" y2="194" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-ink)"/>
+<text x="272.5" y="188.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#475569">1. 写缺页 15 / write → uservec</text>
+<line x1="379.0" y1="223" x2="566.0" y2="223" stroke="#194236" stroke-width="1.25" marker-end="url(#arr-sg)"/>
+<text x="472.5" y="217.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#194236">2. cow_alloc + copyin</text>
+<line x1="567.0" y1="252" x2="380.0" y2="252" stroke="#3D7263" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sg)"/>
+<text x="473.5" y="246.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#3D7263">3. 映射就绪 · sfence.vma</text>
+<line x1="379.0" y1="289" x2="766.0" y2="289" stroke="#1C3B57" stroke-width="1.25" marker-end="url(#arr-ink)"/>
+<text x="572.5" y="283.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1C3B57">4. filewrite ≤ 2048 B · begin_op 8</text>
+<line x1="779.0" y1="322" x2="966.0" y2="322" stroke="#1C3B57" stroke-width="1.25" marker-end="url(#arr-ink)"/>
+<text x="872.5" y="316.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1C3B57">5. writei → bread · log_write → bpin</text>
+<line x1="967.0" y1="361" x2="380.0" y2="361" stroke="#8D6E3E" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-oc)"/>
+<text x="673.5" y="355.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#8D6E3E">6. 失命中 · DMA sleep 让渡 CPU</text>
+<line x1="967.0" y1="398" x2="780.0" y2="398" stroke="#3B6285" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sl)"/>
+<text x="873.5" y="392.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#3B6285">7. PLIC IRQ1 · virtio_disk_intr 唤醒</text>
+<line x1="779.0" y1="434" x2="966.0" y2="434" stroke="#1C3B57" stroke-width="1.25" marker-end="url(#arr-ink)"/>
+<text x="872.5" y="428.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1C3B57">8. commit: 写日志 → head 1 → install</text>
+<line x1="967.0" y1="461" x2="780.0" y2="461" stroke="#3B6285" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sl)"/>
+<text x="873.5" y="455.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#3B6285">9. bwrite 落盘 · bunpin · 清零 head</text>
+<line x1="767.0" y1="488" x2="380.0" y2="488" stroke="#475569" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sl)"/>
+<text x="573.5" y="482.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#475569">end_op 返回写入字节数</text>
+<line x1="367.0" y1="514" x2="180.0" y2="514" stroke="#625680" stroke-width="1.25" stroke-dasharray="4,2.5" marker-end="url(#arr-sl)"/>
+<text x="273.5" y="508.8" text-anchor="middle" font-size="8.6" font-weight="600" fill="#625680">10. userret · sret 返回 user a0</text>
 </svg>

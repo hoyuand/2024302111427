@@ -24,7 +24,7 @@ GitHub 仓库：<https://github.com/hoyuand/2024302111427>（克隆地址：`htt
 
 | 项目 | 路径或锚点 | 说明 |
 |---|---|---|
-| 正式 PDF 报告 | [`2024302111427-杜浩源-操作系统实践A期末综合实验报告.pdf`](doc/lab7/2024302111427-杜浩源-操作系统实践A期末综合实验报告.pdf) | 14 页（第 2–9 页为第一至四部分，第 10–14 页为第五部分 F11 排查及签名承诺；含 9 张顶会柔和配色图表），`4,913,166 B`，SHA-256 `52e7c1e31a8ac543fe2bf3354b1f3c3324a06c7ccf57fd4ec7cb3fe3fe981513` |
+| 正式 PDF 报告 | [`2024302111427-杜浩源-操作系统实践A期末综合实验报告.pdf`](doc/lab7/2024302111427-杜浩源-操作系统实践A期末综合实验报告.pdf) | 14 页（纯黑白顶会 booktabs 正文/表格 + 9 张科研风图表；第 2–9 页为第一至四部分，第 10–14 页为第五部分及签名承诺），`4,857,222 B`，SHA-256 `3560e5c4669b0dd225ecc45e3315879631ce50d53bb7d5bc4ee5025ad92c8d8c` |
 | 纯源码归档包 | [`lab1-6-2024302111427.zip`](doc/lab7/lab1-6-2024302111427.zip) | 由 `lab1-6-final`（`e150d45`）导出，118 项纯源码，`128,374 B`，SHA-256 `b8eda0b8b61bb2fa66f566ad4ada15134cafb95a2be58502c5d8855cccd1ab75` |
 | 可读报告源 | [`doc/lab7/docs/lab7-experiment-report.md`](doc/lab7/docs/lab7-experiment-report.md) | 与正式 PDF 同源，便于检索和比对 |
 | 实测证据索引 | [`doc/lab7/evidence/evidence-index.md`](doc/lab7/evidence/evidence-index.md) | 环境、单测、`addr2line` 反查、F11 压力/WAL 对照与行号索引 |

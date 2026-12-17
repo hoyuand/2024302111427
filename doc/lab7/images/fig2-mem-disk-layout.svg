@@ -1,91 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="266" viewBox="0 0 1040 266" font-family='"Noto Sans SC", "Microsoft YaHei", sans-serif'>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="278" viewBox="0 0 1060 278" font-family='"Noto Sans SC", "Microsoft YaHei", sans-serif'>
   <defs>
-    <marker id="arr-ink" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3E4C5E"/>
+    <marker id="arr-ink" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#475569"/>
     </marker>
-    <marker id="arr-sl" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#4A6A88"/>
+    <marker id="arr-sl" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3B6285"/>
     </marker>
-    <marker id="arr-sg" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#497568"/>
+    <marker id="arr-sg" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3D7263"/>
     </marker>
-    <marker id="arr-br" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#9E554F"/>
+    <marker id="arr-oc" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#8D6E3E"/>
     </marker>
-    <marker id="arr-oc" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
-      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#8F7347"/>
+    <marker id="arr-br" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#9B4D46"/>
     </marker>
+    <pattern id="hatch-br" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F9EFEE"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#9B4D46" stroke-width="1.0" stroke-opacity="0.32"/>
+    </pattern>
+    <pattern id="hatch-gray" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F8FAFC"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#94A3B8" stroke-width="0.9" stroke-opacity="0.45"/>
+    </pattern>
   </defs>
-  <rect width="1040" height="266" fill="#FFFFFF"/>
+  <rect width="1060" height="278" fill="#FFFFFF"/>
 
-<text x="20" y="21" font-size="10.6" font-weight="700" fill="#1B2430">(a) 用户进程 Sv39 虚拟地址空间契约</text>
-<rect x="20" y="31" width="470" height="222" rx="3" fill="#F8FAFC" stroke="#D6DCE5" stroke-width="0.9"/>
-<text x="112" y="61.4" text-anchor="end" font-size="8.2" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#3E4C5E">0x3ffffff000</text>
-<rect x="120" y="43" width="268" height="30" rx="2" fill="#EDF2F7" stroke="#4A6A88" stroke-width="0.9"/>
-<text x="254" y="61.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="#203A52">TRAMPOLINE（共享跳板）</text>
-<text x="398" y="61.4" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">r-x- · 无 PTE_U</text>
-<text x="112" y="95.4" text-anchor="end" font-size="8.2" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#3E4C5E">0x3fffffe000</text>
-<rect x="120" y="77" width="268" height="30" rx="2" fill="#EDF2F7" stroke="#4A6A88" stroke-width="0.9"/>
-<text x="254" y="95.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="#203A52">TRAPFRAME（专属上下文页）</text>
-<text x="398" y="95.4" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">rw-- · 无 PTE_U</text>
-<text x="112" y="125.4" text-anchor="end" font-size="8.2" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#3E4C5E">······</text>
-<rect x="120" y="111" width="268" height="22" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/>
-<text x="254" y="125.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="#64748B">未映射高址空洞（Sv39 隔离带）</text>
-<text x="398" y="125.4" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">缺页拦截</text>
-<text x="112" y="154.9" text-anchor="end" font-size="8.2" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#3E4C5E">0x4000+</text>
-<rect x="120" y="137" width="268" height="29" rx="2" fill="#ECF4F1" stroke="#497568" stroke-width="0.9"/>
-<text x="254" y="155.0" text-anchor="middle" font-size="8.9" font-weight="700" fill="#1F443A">用户栈与 sbrk 堆（动态扩展）</text>
-<text x="398" y="154.9" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">rw-u · COW</text>
-<text x="112" y="186.9" text-anchor="end" font-size="8.2" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#3E4C5E">0x2000..3fff</text>
-<rect x="120" y="170" width="268" height="27" rx="2" fill="#F8EFEE" stroke="#9E554F" stroke-width="0.9"/>
-<text x="254" y="187.0" text-anchor="middle" font-size="8.9" font-weight="700" fill="#632924">2 页无权 Guard 保护空洞</text>
-<text x="398" y="186.9" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">LAB3_GUARD_PAGES=2</text>
-<text x="112" y="214.4" text-anchor="end" font-size="8.2" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#3E4C5E">0x1000</text>
-<rect x="120" y="201" width="268" height="20" rx="2" fill="#F7F3EB" stroke="#8F7347" stroke-width="0.9"/>
-<text x="254" y="214.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="#543F1E">数据段 .data / .bss</text>
-<text x="398" y="214.4" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">rw-u</text>
-<text x="112" y="238.4" text-anchor="end" font-size="8.2" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#3E4C5E">0x0000</text>
-<rect x="120" y="225" width="268" height="20" rx="2" fill="#F2F0F7" stroke="#6A6182" stroke-width="0.9"/>
-<text x="254" y="238.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="#38304D">代码段 .text（入口 &lt;main&gt;）</text>
-<text x="398" y="238.4" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">r-xu</text>
-<text x="518" y="21" font-size="10.6" font-weight="700" fill="#1B2430">(b) fs.img 物理扇区布局（2000 × 1024 B · magic 0x10203040）</text>
-<rect x="518" y="31" width="502" height="222" rx="3" fill="#F8FAFC" stroke="#D6DCE5" stroke-width="0.9"/>
-<rect x="536" y="58" width="36" height="50" rx="1.5" fill="#F4F6F9" stroke="#334155" stroke-width="0.95"/>
-<text x="554.0" y="79" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1B2430">引导</text>
-<text x="554.0" y="95" text-anchor="middle" font-size="7.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">0</text>
-<rect x="572" y="58" width="46" height="50" rx="1.5" fill="#F7F3EB" stroke="#8F7347" stroke-width="0.95"/>
-<text x="595.0" y="79" text-anchor="middle" font-size="9.0" font-weight="700" fill="#543F1E">超级块</text>
-<text x="595.0" y="95" text-anchor="middle" font-size="7.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">1</text>
-<rect x="618" y="58" width="108" height="50" rx="1.5" fill="#EDF2F7" stroke="#4A6A88" stroke-width="0.95"/>
-<text x="672.0" y="79" text-anchor="middle" font-size="9.0" font-weight="700" fill="#203A52">WAL 日志区</text>
-<text x="672.0" y="95" text-anchor="middle" font-size="7.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">2..29 (nlog=28)</text>
-<rect x="726" y="58" width="92" height="50" rx="1.5" fill="#F2F0F7" stroke="#6A6182" stroke-width="0.95"/>
-<text x="772.0" y="79" text-anchor="middle" font-size="9.0" font-weight="700" fill="#38304D">Inode 表</text>
-<text x="772.0" y="95" text-anchor="middle" font-size="7.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">30..42 (200)</text>
-<rect x="818" y="58" width="44" height="50" rx="1.5" fill="#ECF4F1" stroke="#497568" stroke-width="0.95"/>
-<text x="840.0" y="79" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1F443A">位图</text>
-<text x="840.0" y="95" text-anchor="middle" font-size="7.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">43</text>
-<rect x="862" y="58" width="140" height="50" rx="1.5" fill="#FFFFFF" stroke="#334155" stroke-width="0.95"/>
-<text x="932.0" y="79" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1B2430">数据块区</text>
-<text x="932.0" y="95" text-anchor="middle" font-size="7.4" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">44..1999 (1956)</text>
-<polyline points="536,52 536,46 861,46 861,52" fill="none" stroke="#4A6A88" stroke-width="1.0"/>
-<text x="699.0" y="43" text-anchor="middle" font-size="8.0" font-weight="700" fill="#203A52">nmeta = 44 块</text>
-<polyline points="863,52 863,46 1002,46 1002,52" fill="none" stroke="#94A3B8" stroke-width="1.0"/>
-<text x="932.0" y="43" text-anchor="middle" font-size="8.0" font-weight="600" fill="#3E4C5E">nblocks = 1956 块</text>
-<polyline points="672,108 672,126 612.0,126 612.0,138" fill="none" stroke="#4A6A88" stroke-width="1.0" stroke-dasharray="3,2"/>
-<rect x="536" y="138" width="152" height="62" rx="2.5" fill="#EDF2F7" stroke="#4A6A88" stroke-width="0.9"/>
-<text x="612.0" y="157" text-anchor="middle" font-size="9.0" font-weight="700" fill="#203A52">日志头与槽位</text>
-<text x="612.0" y="174" text-anchor="middle" font-size="8.1" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#1B2430">扇区 2: header.n</text>
-<text x="612.0" y="190" text-anchor="middle" font-size="8.0" fill="#3E4C5E">扇区 3..29: 27 槽</text>
-<polyline points="772,108 772,126 773.0,126 773.0,138" fill="none" stroke="#6A6182" stroke-width="1.0" stroke-dasharray="3,2"/>
-<rect x="698" y="138" width="150" height="62" rx="2.5" fill="#F2F0F7" stroke="#6A6182" stroke-width="0.9"/>
-<text x="773.0" y="157" text-anchor="middle" font-size="9.0" font-weight="700" fill="#38304D">crashfile Inode #25</text>
-<text x="773.0" y="174" text-anchor="middle" font-size="8.1" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#1B2430">位于 blk=31</text>
-<text x="773.0" y="190" text-anchor="middle" font-size="8.0" fill="#3E4C5E">size=12 / 18 B</text>
-<polyline points="932,108 932,126 930.0,126 930.0,138" fill="none" stroke="#497568" stroke-width="1.0" stroke-dasharray="3,2"/>
-<rect x="858" y="138" width="144" height="62" rx="2.5" fill="#ECF4F1" stroke="#497568" stroke-width="0.9"/>
-<text x="930.0" y="157" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1F443A">crashfile 数据块</text>
-<text x="930.0" y="174" text-anchor="middle" font-size="8.1" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#1B2430">首块 blk=233</text>
-<text x="930.0" y="190" text-anchor="middle" font-size="8.0" fill="#3E4C5E">预装 23 ELF 占前部</text>
-<rect x="536.0" y="214.0" width="466.0" height="24.0" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.65"/><text x="769.0" y="231.0" text-anchor="middle" font-size="7.4" font-weight="500" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">内核恒等映射: KERNBASE 0x80000000..0x88000000 · CLINT/PLIC/UART0/VIRTIO0 · TEST_DEV 0x100000</text>
+<text x="20" y="21" font-size="10.6" font-weight="700" fill="#1E293B">(a) 用户进程 Sv39 虚拟地址空间契约</text>
+<rect x="20" y="31" width="478" height="232" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="114" y="61.4" text-anchor="end" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#475569">0x3ffffff000</text>
+<rect x="122" y="43" width="268" height="30" rx="2" fill="#DCE6F0" stroke="#3B6285" stroke-width="0.95"/>
+<text x="256" y="61.4" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1C3B57">TRAMPOLINE（共享跳板）</text>
+<text x="399" y="61.4" font-size="7.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">r-x- · 无 PTE_U</text>
+<text x="114" y="95.4" text-anchor="end" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#475569">0x3fffffe000</text>
+<rect x="122" y="77" width="268" height="30" rx="2" fill="#EEF3F8" stroke="#3B6285" stroke-width="0.95"/>
+<text x="256" y="95.4" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1C3B57">TRAPFRAME（专属上下文）</text>
+<text x="399" y="95.4" font-size="7.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">rw-- · 无 PTE_U</text>
+<text x="114" y="126.4" text-anchor="end" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#475569">···</text>
+<rect x="122" y="111" width="268" height="24" rx="2" fill="url(#hatch-gray)" stroke="#94A3B8" stroke-width="0.95" stroke-dasharray="3.5,2"/>
+<rect x="166" y="115.5" width="180" height="15" rx="2" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="256" y="126.4" text-anchor="middle" font-size="8.8" font-weight="700" fill="#64748B">未映射高址空洞（Sv39 隔离带）</text>
+<text x="399" y="126.4" font-size="7.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">缺页拦截</text>
+<text x="114" y="157.4" text-anchor="end" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#475569">0x4000+</text>
+<rect x="122" y="139" width="268" height="30" rx="2" fill="#EDF5F2" stroke="#3D7263" stroke-width="0.95"/>
+<text x="256" y="157.4" text-anchor="middle" font-size="8.8" font-weight="700" fill="#194236">用户栈与 sbrk 堆（动态扩展）</text>
+<text x="399" y="157.4" font-size="7.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">rw-u · COW</text>
+<text x="114" y="190.4" text-anchor="end" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#475569">0x2000..3fff</text>
+<rect x="122" y="173" width="268" height="28" rx="2" fill="url(#hatch-br)" stroke="#9B4D46" stroke-width="0.95"/>
+<rect x="166" y="179.5" width="180" height="15" rx="2" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="256" y="190.4" text-anchor="middle" font-size="8.8" font-weight="700" fill="#612520">2 页无权 Guard 保护空洞</text>
+<text x="399" y="190.4" font-size="7.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">GUARD_PAGES=2</text>
+<text x="114" y="219.4" text-anchor="end" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#475569">0x1000</text>
+<rect x="122" y="205" width="268" height="22" rx="2" fill="#F8F4EC" stroke="#8D6E3E" stroke-width="0.95"/>
+<text x="256" y="219.4" text-anchor="middle" font-size="8.8" font-weight="700" fill="#523B17">数据段 .data / .bss</text>
+<text x="399" y="219.4" font-size="7.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">rw-u</text>
+<text x="114" y="245.4" text-anchor="end" font-size="8.0" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' font-weight="600" fill="#475569">0x0000</text>
+<rect x="122" y="231" width="268" height="22" rx="2" fill="#F3F1F8" stroke="#625680" stroke-width="0.95"/>
+<text x="256" y="245.4" text-anchor="middle" font-size="8.8" font-weight="700" fill="#33294D">代码段 .text（入口 &lt;main&gt;）</text>
+<text x="399" y="245.4" font-size="7.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">r-xu</text>
+<text x="518" y="21" font-size="10.6" font-weight="700" fill="#1E293B">(b) fs.img 物理扇区布局（2000 × 1024 B · magic 0x10203040）</text>
+<rect x="518" y="31" width="522" height="232" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<rect x="536" y="62" width="36" height="48" rx="1.5" fill="#F1F5F9" stroke="#334155" stroke-width="1.0"/>
+<text x="554.0" y="82" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1E293B">引导</text>
+<text x="554.0" y="98" text-anchor="middle" font-size="7.3" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#475569">0</text>
+<rect x="572" y="62" width="48" height="48" rx="1.5" fill="#F8F4EC" stroke="#8D6E3E" stroke-width="1.0"/>
+<text x="596.0" y="82" text-anchor="middle" font-size="9.0" font-weight="700" fill="#523B17">超级块</text>
+<text x="596.0" y="98" text-anchor="middle" font-size="7.3" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#475569">1</text>
+<rect x="620" y="62" width="114" height="48" rx="1.5" fill="#DCE6F0" stroke="#3B6285" stroke-width="1.0"/>
+<text x="677.0" y="82" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1C3B57">WAL 日志区</text>
+<text x="677.0" y="98" text-anchor="middle" font-size="7.3" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#475569">2..29 (nlog=28)</text>
+<rect x="734" y="62" width="98" height="48" rx="1.5" fill="#F3F1F8" stroke="#625680" stroke-width="1.0"/>
+<text x="783.0" y="82" text-anchor="middle" font-size="9.0" font-weight="700" fill="#33294D">Inode 表</text>
+<text x="783.0" y="98" text-anchor="middle" font-size="7.3" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#475569">30..42 (200)</text>
+<rect x="832" y="62" width="46" height="48" rx="1.5" fill="#EDF5F2" stroke="#3D7263" stroke-width="1.0"/>
+<text x="855.0" y="82" text-anchor="middle" font-size="9.0" font-weight="700" fill="#194236">位图</text>
+<text x="855.0" y="98" text-anchor="middle" font-size="7.3" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#475569">43</text>
+<rect x="878" y="62" width="144" height="48" rx="1.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.0"/>
+<text x="950.0" y="82" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1E293B">数据块区</text>
+<text x="950.0" y="98" text-anchor="middle" font-size="7.3" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#475569">44..1999 (1956)</text>
+<polyline points="536,56 536,48 877,48 877,56" fill="none" stroke="#3B6285" stroke-width="1.0"/>
+<text x="707.0" y="45" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1C3B57">nmeta = 44 块</text>
+<polyline points="879,56 879,48 1022,48 1022,56" fill="none" stroke="#94A3B8" stroke-width="1.0"/>
+<text x="950.0" y="45" text-anchor="middle" font-size="8.0" font-weight="600" fill="#475569">nblocks = 1956 块（数据）</text>
+<polygon points="620,110 734,110 692,142 536,142" fill="#EEF3F8" fill-opacity="0.72" stroke="none"/>
+<line x1="620" y1="110" x2="536" y2="142" stroke="#3B6285" stroke-width="0.65" stroke-opacity="0.6" stroke-dasharray="3,2"/>
+<line x1="734" y1="110" x2="692" y2="142" stroke="#3B6285" stroke-width="0.65" stroke-opacity="0.6" stroke-dasharray="3,2"/>
+<rect x="536" y="142" width="156" height="68" rx="3" fill="#EEF3F8" stroke="#3B6285" stroke-width="1.0"/>
+<rect x="536" y="142" width="156" height="3.2" rx="1.5" fill="#3B6285"/>
+<text x="614.0" y="163" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1C3B57">WAL 日志头与数据槽</text>
+<text x="614.0" y="181" text-anchor="middle" font-size="8.1" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#1E293B">扇区 2: header.n</text>
+<text x="614.0" y="198" text-anchor="middle" font-size="7.9" fill="#475569">扇区 3..29: 27 槽</text>
+<polygon points="734,110 832,110 858,142 702,142" fill="#F3F1F8" fill-opacity="0.72" stroke="none"/>
+<line x1="734" y1="110" x2="702" y2="142" stroke="#625680" stroke-width="0.65" stroke-opacity="0.6" stroke-dasharray="3,2"/>
+<line x1="832" y1="110" x2="858" y2="142" stroke="#625680" stroke-width="0.65" stroke-opacity="0.6" stroke-dasharray="3,2"/>
+<rect x="702" y="142" width="156" height="68" rx="3" fill="#F3F1F8" stroke="#625680" stroke-width="1.0"/>
+<rect x="702" y="142" width="156" height="3.2" rx="1.5" fill="#625680"/>
+<text x="780.0" y="163" text-anchor="middle" font-size="9.0" font-weight="700" fill="#33294D">crashfile Inode #25</text>
+<text x="780.0" y="181" text-anchor="middle" font-size="8.1" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#1E293B">位于 blk = 31</text>
+<text x="780.0" y="198" text-anchor="middle" font-size="7.9" fill="#475569">size = 12 / 18 B</text>
+<polygon points="878,110 1022,110 1022,142 868,142" fill="#EDF5F2" fill-opacity="0.72" stroke="none"/>
+<line x1="878" y1="110" x2="868" y2="142" stroke="#3D7263" stroke-width="0.65" stroke-opacity="0.6" stroke-dasharray="3,2"/>
+<line x1="1022" y1="110" x2="1022" y2="142" stroke="#3D7263" stroke-width="0.65" stroke-opacity="0.6" stroke-dasharray="3,2"/>
+<rect x="868" y="142" width="154" height="68" rx="3" fill="#EDF5F2" stroke="#3D7263" stroke-width="1.0"/>
+<rect x="868" y="142" width="154" height="3.2" rx="1.5" fill="#3D7263"/>
+<text x="945.0" y="163" text-anchor="middle" font-size="9.0" font-weight="700" fill="#194236">crashfile 数据块</text>
+<text x="945.0" y="181" text-anchor="middle" font-size="8.1" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#1E293B">首块 blk = 233</text>
+<text x="945.0" y="198" text-anchor="middle" font-size="7.9" fill="#475569">预装 23 ELF 占前部</text>
+<line x1="536" y1="110" x2="536" y2="115" stroke="#334155" stroke-width="0.8"/>
+<text x="536" y="124" text-anchor="middle" font-size="6.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">0</text>
+<line x1="572" y1="110" x2="572" y2="115" stroke="#334155" stroke-width="0.8"/>
+<text x="572" y="124" text-anchor="middle" font-size="6.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">1</text>
+<line x1="620" y1="110" x2="620" y2="115" stroke="#334155" stroke-width="0.8"/>
+<text x="620" y="124" text-anchor="middle" font-size="6.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">2</text>
+<line x1="734" y1="110" x2="734" y2="115" stroke="#334155" stroke-width="0.8"/>
+<text x="734" y="124" text-anchor="middle" font-size="6.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">30</text>
+<line x1="832" y1="110" x2="832" y2="115" stroke="#334155" stroke-width="0.8"/>
+<text x="832" y="124" text-anchor="middle" font-size="6.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">43</text>
+<line x1="878" y1="110" x2="878" y2="115" stroke="#334155" stroke-width="0.8"/>
+<text x="878" y="124" text-anchor="middle" font-size="6.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">44</text>
+<line x1="1022" y1="110" x2="1022" y2="115" stroke="#334155" stroke-width="0.8"/>
+<text x="1022" y="124" text-anchor="middle" font-size="6.9" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#64748B">1999</text>
+<rect x="536.0" y="224.0" width="486.0" height="24.0" rx="2.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.65"/><text x="779.0" y="241.3" text-anchor="middle" font-size="7.4" font-weight="500" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#475569">内核恒等映射: KERNBASE 0x80000000..0x88000000 · CLINT / PLIC / UART0 / VIRTIO0 · TEST_DEV 0x100000</text>
 </svg>
