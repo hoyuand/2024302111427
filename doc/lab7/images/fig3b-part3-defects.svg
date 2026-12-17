@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="224" viewBox="0 0 1060 224" font-family='"Noto Sans SC", "Microsoft YaHei", sans-serif'>
+  <defs>
+    <marker id="arr-ink" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#475569"/>
+    </marker>
+    <marker id="arr-sl" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3B6285"/>
+    </marker>
+    <marker id="arr-sg" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3D7263"/>
+    </marker>
+    <marker id="arr-oc" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#8D6E3E"/>
+    </marker>
+    <marker id="arr-br" markerWidth="6.5" refX="5.6" refY="2.4" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#9B4D46"/>
+    </marker>
+    <pattern id="hatch-br" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F9EFEE"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#9B4D46" stroke-width="1.0" stroke-opacity="0.32"/>
+    </pattern>
+    <pattern id="hatch-gray" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#F8FAFC"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#94A3B8" stroke-width="0.9" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1060" height="224" fill="#FFFFFF"/>
+
+<rect x="16" y="12" width="330" height="198" rx="4" fill="#FFFFFF" stroke="#8D6E3E" stroke-width="1.05"/>
+<path d="M 16 16 A 4 4 0 0 1 20 12 L 342 12 A 4 4 0 0 1 346 16 L 346 42 L 16 42 Z" fill="#F8F4EC"/>
+<line x1="16" y1="42" x2="346" y2="42" stroke="#8D6E3E" stroke-width="0.9"/>
+<text x="181.0" y="31" text-anchor="middle" font-size="9.4" font-weight="700" fill="#523B17">① Lab2 · 6ae700cb · 串口与 PLIC</text>
+<text x="32" y="62" font-size="7.7" font-weight="700" fill="#612520">父提交 8f4224c7</text>
+<text x="330" y="62" text-anchor="end" font-size="7.7" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#612520">bufstorm: 327 B（吞字截断）</text>
+<rect x="32" y="69" width="298" height="14" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.65"/>
+<rect x="32" y="69" width="190.3" height="14" rx="2.5" fill="#9B4D46" fill-opacity="0.82"/>
+<text x="32" y="106" font-size="7.7" font-weight="700" fill="#523B17">修复 6ae700cb</text>
+<text x="330" y="106" text-anchor="end" font-size="7.7" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#523B17">bufstorm: 512 B（完整守恒）</text>
+<rect x="32" y="113" width="298" height="14" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.65"/>
+<rect x="32" y="113" width="298.0" height="14" rx="2.5" fill="#8D6E3E" fill-opacity="0.88"/>
+<rect x="32" y="141" width="298" height="54" rx="2.5" fill="#F8F4EC" stroke="#8D6E3E" stroke-width="0.75" stroke-dasharray="3,2"/>
+<text x="181.0" y="162" text-anchor="middle" font-size="7.9" font-weight="600" fill="#1E293B">consoleintr() 覆写换行同步 input_lines--</text>
+<text x="181.0" y="180" text-anchor="middle" font-size="7.9" font-weight="600" fill="#523B17">PLIC 优先级补齐 + 4 * UART0_IRQ</text>
+<rect x="365" y="12" width="330" height="198" rx="4" fill="#FFFFFF" stroke="#3D7263" stroke-width="1.05"/>
+<path d="M 365 16 A 4 4 0 0 1 369 12 L 691 12 A 4 4 0 0 1 695 16 L 695 42 L 365 42 Z" fill="#EDF5F2"/>
+<line x1="365" y1="42" x2="695" y2="42" stroke="#3D7263" stroke-width="0.9"/>
+<text x="530.0" y="31" text-anchor="middle" font-size="9.4" font-weight="700" fill="#194236">② Lab3 · 313879c8 · 页表与 fork</text>
+<text x="381" y="62" font-size="7.7" font-weight="700" fill="#612520">父提交 67589efc</text>
+<text x="679" y="62" text-anchor="end" font-size="7.7" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#612520">MAP_TRACK_MAX = 128（静默丢弃）</text>
+<rect x="381" y="69" width="298" height="14" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.65"/>
+<rect x="381" y="69" width="37.2" height="14" rx="2.5" fill="#9B4D46" fill-opacity="0.82"/>
+<text x="381" y="106" font-size="7.7" font-weight="700" fill="#194236">修复 313879c8</text>
+<text x="679" y="106" text-anchor="end" font-size="7.7" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#194236">MAP_TRACK_MAX = 1024（8× 扩容）</text>
+<rect x="381" y="113" width="298" height="14" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.65"/>
+<rect x="381" y="113" width="298.0" height="14" rx="2.5" fill="#3D7263" fill-opacity="0.88"/>
+<rect x="381" y="141" width="298" height="54" rx="2.5" fill="#EDF5F2" stroke="#3D7263" stroke-width="0.75" stroke-dasharray="3,2"/>
+<text x="530.0" y="162" text-anchor="middle" font-size="7.9" font-weight="600" fill="#1E293B">owner 标志防止内层覆盖外层追踪</text>
+<text x="530.0" y="180" text-anchor="middle" font-size="7.9" font-weight="600" fill="#194236">fork 拷贝上限补齐至 parent-&gt;brk</text>
+<rect x="714" y="12" width="330" height="198" rx="4" fill="#FFFFFF" stroke="#3B6285" stroke-width="1.05"/>
+<path d="M 714 16 A 4 4 0 0 1 718 12 L 1040 12 A 4 4 0 0 1 1044 16 L 1044 42 L 714 42 Z" fill="#EEF3F8"/>
+<line x1="714" y1="42" x2="1044" y2="42" stroke="#3B6285" stroke-width="0.9"/>
+<text x="879.0" y="31" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1C3B57">③ Lab4 · be314e93 · 入口与唤醒锁</text>
+<text x="730" y="62" font-size="7.7" font-weight="700" fill="#612520">父提交 a657c134</text>
+<text x="1028" y="62" text-anchor="end" font-size="7.7" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#612520">0x0 &lt;child&gt; · FAIL tickets rejected</text>
+<rect x="730" y="69" width="298" height="14" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.65"/>
+<rect x="730" y="69" width="83.4" height="14" rx="2.5" fill="#9B4D46" fill-opacity="0.82"/>
+<text x="730" y="106" font-size="7.7" font-weight="700" fill="#1C3B57">修复 be314e93</text>
+<text x="1028" y="106" text-anchor="end" font-size="7.7" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#1C3B57">0x0 &lt;main&gt; · PASS 20:60 → 60:20</text>
+<rect x="730" y="113" width="298" height="14" rx="2.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.65"/>
+<rect x="730" y="113" width="298.0" height="14" rx="2.5" fill="#3B6285" fill-opacity="0.88"/>
+<rect x="730" y="141" width="298" height="54" rx="2.5" fill="#EEF3F8" stroke="#3B6285" stroke-width="0.75" stroke-dasharray="3,2"/>
+<text x="879.0" y="162" text-anchor="middle" font-size="7.9" font-weight="600" fill="#1E293B">.text.aaa 锚定 0x0 扁平入口 &lt;main&gt;</text>
+<text x="879.0" y="180" text-anchor="middle" font-size="7.9" font-weight="600" fill="#1C3B57">proc_wakeup 状态跃迁补齐 p-&gt;lock</text>
+</svg>
