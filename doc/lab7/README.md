@@ -1,25 +1,27 @@
-# Lab7 内核故障排查与期末综合实验（F11 单核）
+# Lab7 内核故障排查与期末综合实验（F11 · L3 梯队 · 单核题）
 
-- **学号 / 姓名**：`2024302111427` / 杜浩源
-- **个人题单**：`F11`（子系统 `fs`，最低代码基线 `lab6`，固定单核 `CPUS=1`）
-- **稳定源码基线**：[`e150d4511bbd069034cbbdbff9105b0c1d629302`](../../README.md)（标签 `lab6` / `lab6-submit`）
+- **学号 / 姓名 / 班级**：`2024302111427` / 杜浩源 / `7班`
+- **个人题单**：`F11`（`L3 梯队`单核题，子系统 `fs`，最低代码基线 `lab6`，固定单核 `CPUS=1`）
+- **稳定源码基线**：`e150d4511bbd069034cbbdbff9105b0c1d629302`（标签 `lab6` / `lab6-submit` / `lab1-6-final`）
 - **主报告 Markdown**：[`docs/lab7-experiment-report.md`](docs/lab7-experiment-report.md)
-- **V5 要求对照**：[`course-config/lab7-v5-requirements.md`](../../course-config/lab7-v5-requirements.md)
+- **规范要求对照**：[`course-config/lab7-v5-requirements.md`](../../course-config/lab7-v5-requirements.md)
 
-## 官方课程平台双交付物（V5 §3.2）
+## 官方课程平台双交付物（V5 与《操作系统实践 A》最新提交规范）
 
-遵照实验 7 V5 说明书要求，本目录已同步归档两项直接用于课程平台提交的交付文件（`code/` 内核源码相对 `lab6-submit` 零修改、无临时 `LAB7_REPRO` 宏残留）：
+遵照《lab7-实验说明书-学生版-V5》与《操作系统实践 A》期末综合实验报告撰写与提交规范，本目录已同步归档两项正式交付文件（`code/` 内核源码相对 `lab6-submit` / `lab1-6-final` 零修改、无临时 `LAB7_REPRO` 宏残留；截止日期 `2026 年 12 月 30 日 22:05`）：
 
 | 交付文件 | 说明与校对口径 | 实测体积与 SHA-256 |
 |---|---|---|
-| [`2024302111427-杜浩源-操作系统实践期末综合实验报告.pdf`](2024302111427-杜浩源-操作系统实践期末综合实验报告.pdf) | 13 页《期末综合实验报告》完整版（第一至四部分占第 2–9 页，第五部分为 F11 五段式排查报告） | `4,198,242 B` · `0674e72d71c1113a7887a41801d51287561a462fefaa093642c78613befc9714` |
-| [`lab1-6-2024302111427.zip`](lab1-6-2024302111427.zip) | 仅含 `e150d45`（`lab6-submit`）已跟踪 `code/`、`.gitignore`、`.gitattributes` 共 118 项纯源码 | `128,374 B` · `b8eda0b8b61bb2fa66f566ad4ada15134cafb95a2be58502c5d8855cccd1ab75` |
+| [`2024302111427-杜浩源-操作系统实践A期末综合实验报告.pdf`](2024302111427-杜浩源-操作系统实践A期末综合实验报告.pdf) | 14 页正式提交版 PDF（第 1 页封面；第 2–9 页为第一至四部分，共 8 页；第 9–14 页为第五部分 F11 排查报告及含手写签名的真实性承诺，日期 `2026 年 12 月 17 日`） | `4,293,703 B` · `603346628babc27df5706866369f03c7457c6404e43ab36349213d6718c5e677` |
+| [`lab1-6-2024302111427.zip`](lab1-6-2024302111427.zip) | 由 `lab1-6-final`（`e150d45`）导出的已跟踪 `code/`、`.gitignore`、`.gitattributes` 共 118 项纯源码 | `128,374 B` · `b8eda0b8b61bb2fa66f566ad4ada15134cafb95a2be58502c5d8855cccd1ab75` |
+
+> 说明：个人手写签名仅嵌入正式提交 PDF 中，Markdown 可读版使用占位文本 `[本人电子签名见正式提交 PDF]`，不在公开仓库单独存放原始签名图片。
 
 ## 目录结构
 
 | 目录或文件 | 用途 |
 |---|---|
-| [`docs/lab7-experiment-report.md`](docs/lab7-experiment-report.md) | 综合实验报告可读 Markdown 版，内含全五部分图文与表格 |
+| [`docs/lab7-experiment-report.md`](docs/lab7-experiment-report.md) | 综合实验报告可读 Markdown 版，内含全五部分图文、表格与真实性承诺 |
 | [`images/`](images/) | 图 1 至图 5 的高分 PNG 展示图及同名 SVG 矢量源（含 `fig4b-f11-leak-curve.png`） |
 | [`evidence/evidence-index.md`](evidence/evidence-index.md) | 实测验证证据索引与行号基准说明 |
 | [`evidence/`](evidence/) | 基线环境、纯源码 ZIP 复建校对、`addr2line` 反查、F11 压力/WAL 断电与 Lab1–Lab5 回归摘要 |
@@ -27,8 +29,8 @@
 ## 复核命令（仓库根目录 WSL2 执行）
 
 ```bash
-# 1. 核对 code/ 相对稳定基线 lab6-submit (e150d45) 零改动
-git diff lab6-submit -- code .gitignore .gitattributes
+# 1. 核对 code/ 相对稳定基线 lab1-6-final / lab6-submit (e150d45) 零改动
+git diff lab1-6-final -- code .gitignore .gitattributes
 
 # 2. 验证纯净构建、Banner、全仓库 24 项单元测试与 Lab6 QEMU 回归
 make -C code clean && make -C code -j2 && make -C code fs.img

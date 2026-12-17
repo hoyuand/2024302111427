@@ -22,4 +22,4 @@
 
 Lab6：[索引](lab6/README.md)与[中文主报告](lab6/docs/lab6-experiment-report.md)。
 
-Lab7：[索引与双交付物](lab7/README.md)、[期末综合实验报告（Markdown）](lab7/docs/lab7-experiment-report.md)、[正式 PDF](lab7/2024302111427-杜浩源-操作系统实践期末综合实验报告.pdf) 与 [纯源码归档 ZIP](lab7/lab1-6-2024302111427.zip)。
+Lab7：[索引与双交付物](lab7/README.md)、[期末综合实验报告（Markdown）](lab7/docs/lab7-experiment-report.md)、[正式 PDF](lab7/2024302111427-杜浩源-操作系统实践A期末综合实验报告.pdf) 与 [纯源码归档 ZIP](lab7/lab1-6-2024302111427.zip)。
