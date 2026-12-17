@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="212" viewBox="0 0 1040 212" font-family='"Noto Sans SC", "Microsoft YaHei", sans-serif'>
+  <defs>
+    <marker id="arr-ink" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#3E4C5E"/>
+    </marker>
+    <marker id="arr-sl" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#4A6A88"/>
+    </marker>
+    <marker id="arr-sg" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#497568"/>
+    </marker>
+    <marker id="arr-br" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#9E554F"/>
+    </marker>
+    <marker id="arr-oc" markerWidth="6.5" refX="5.6" markerHeight="4.8" orient="auto">
+      <polygon points="0 0, 6.5 2.4, 0 4.8" fill="#8F7347"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="212" fill="#FFFFFF"/>
+
+<line x1="36" y1="108" x2="1004" y2="108" stroke="#4A6A88" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="998" y1="108" x2="1014" y2="108" stroke="#4A6A88" stroke-width="2.0" marker-end="url(#arr-sl)"/>
+<path d="M 480 108 C 492 84, 514 84, 540 84 L 570 84 C 588 84, 594 96, 600 108" fill="none" stroke="#8F7347" stroke-width="1.5" stroke-dasharray="4,2.5"/>
+<rect x="534.0" y="62.0" width="108.0" height="15.0" rx="2" fill="#F7F3EB" stroke="#8F7347" stroke-width="0.65"/><text x="588.0" y="72.7" text-anchor="middle" font-size="7.4" font-weight="700" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#543F1E">branch codex/lab4</text>
+<line x1="78" y1="108" x2="78" y2="130" stroke="#334155" stroke-width="1.2"/>
+<circle cx="78" cy="108" r="6.2" fill="#FFFFFF" stroke="#334155" stroke-width="2.1"/>
+<circle cx="78" cy="108" r="2.4" fill="#334155"/>
+<rect x="21.0" y="130" width="114" height="62" rx="3" fill="#F4F6F9" stroke="#334155" stroke-width="0.95"/>
+<text x="78.0" y="148" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1B2430">Lab0</text>
+<text x="78.0" y="165" text-anchor="middle" font-size="7.6" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">3e297e8 · 09-07</text>
+<text x="78.0" y="181" text-anchor="middle" font-size="8.0" fill="#1B2430">三份机制图</text>
+<line x1="206" y1="108" x2="206" y2="86" stroke="#497568" stroke-width="1.2"/>
+<circle cx="206" cy="108" r="6.2" fill="#FFFFFF" stroke="#497568" stroke-width="2.1"/>
+<circle cx="206" cy="108" r="2.4" fill="#497568"/>
+<rect x="149.0" y="18" width="114" height="62" rx="3" fill="#ECF4F1" stroke="#497568" stroke-width="0.95"/>
+<text x="206.0" y="36" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1F443A">Lab1</text>
+<text x="206.0" y="53" text-anchor="middle" font-size="7.6" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">2556770 · 09-21</text>
+<text x="206.0" y="69" text-anchor="middle" font-size="8.0" fill="#1B2430">横幅 chk=3981</text>
+<line x1="336" y1="108" x2="336" y2="130" stroke="#8F7347" stroke-width="1.2"/>
+<circle cx="336" cy="108" r="6.2" fill="#FFFFFF" stroke="#8F7347" stroke-width="2.1"/>
+<circle cx="336" cy="108" r="2.4" fill="#8F7347"/>
+<rect x="279.0" y="130" width="114" height="62" rx="3" fill="#F7F3EB" stroke="#8F7347" stroke-width="0.95"/>
+<text x="336.0" y="148" text-anchor="middle" font-size="10.0" font-weight="700" fill="#543F1E">Lab2</text>
+<text x="336.0" y="165" text-anchor="middle" font-size="7.6" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">6ae700cb · 09-23</text>
+<text x="336.0" y="181" text-anchor="middle" font-size="8.0" fill="#1B2430">bufstorm 512 B</text>
+<line x1="456" y1="108" x2="456" y2="86" stroke="#497568" stroke-width="1.2"/>
+<circle cx="456" cy="108" r="6.2" fill="#FFFFFF" stroke="#497568" stroke-width="2.1"/>
+<circle cx="456" cy="108" r="2.4" fill="#497568"/>
+<rect x="399.0" y="18" width="114" height="62" rx="3" fill="#ECF4F1" stroke="#497568" stroke-width="0.95"/>
+<text x="456.0" y="36" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1F443A">Lab3</text>
+<text x="456.0" y="53" text-anchor="middle" font-size="7.6" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">313879c8 · 10-26</text>
+<text x="456.0" y="69" text-anchor="middle" font-size="8.0" fill="#1B2430">OOM 2023 · Guard</text>
+<line x1="600" y1="108" x2="600" y2="130" stroke="#8F7347" stroke-width="1.2"/>
+<circle cx="600" cy="108" r="6.2" fill="#FFFFFF" stroke="#8F7347" stroke-width="2.1"/>
+<circle cx="600" cy="108" r="2.4" fill="#8F7347"/>
+<rect x="543.0" y="130" width="114" height="62" rx="3" fill="#F7F3EB" stroke="#8F7347" stroke-width="0.95"/>
+<text x="600.0" y="148" text-anchor="middle" font-size="10.0" font-weight="700" fill="#543F1E">Lab4</text>
+<text x="600.0" y="165" text-anchor="middle" font-size="7.6" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">be314e93 · 10-26</text>
+<text x="600.0" y="181" text-anchor="middle" font-size="8.0" fill="#1B2430">Stride 75:225</text>
+<line x1="734" y1="108" x2="734" y2="86" stroke="#6A6182" stroke-width="1.2"/>
+<circle cx="734" cy="108" r="6.2" fill="#FFFFFF" stroke="#6A6182" stroke-width="2.1"/>
+<circle cx="734" cy="108" r="2.4" fill="#6A6182"/>
+<rect x="677.0" y="18" width="114" height="62" rx="3" fill="#F2F0F7" stroke="#6A6182" stroke-width="0.95"/>
+<text x="734.0" y="36" text-anchor="middle" font-size="10.0" font-weight="700" fill="#38304D">Lab5</text>
+<text x="734.0" y="53" text-anchor="middle" font-size="7.6" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">2b788cd · 11-15</text>
+<text x="734.0" y="69" text-anchor="middle" font-size="8.0" fill="#1B2430">COW 预算 195</text>
+<line x1="864" y1="108" x2="864" y2="130" stroke="#4A6A88" stroke-width="1.2"/>
+<circle cx="864" cy="108" r="6.2" fill="#FFFFFF" stroke="#4A6A88" stroke-width="2.1"/>
+<circle cx="864" cy="108" r="2.4" fill="#4A6A88"/>
+<rect x="807.0" y="130" width="114" height="62" rx="3" fill="#EDF2F7" stroke="#4A6A88" stroke-width="0.95"/>
+<text x="864.0" y="148" text-anchor="middle" font-size="10.0" font-weight="700" fill="#203A52">Lab6</text>
+<text x="864.0" y="165" text-anchor="middle" font-size="7.6" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">e150d45 · 11-26</text>
+<text x="864.0" y="181" text-anchor="middle" font-size="8.0" fill="#1B2430">WAL · CAP=8 LFU</text>
+<line x1="968" y1="108" x2="968" y2="86" stroke="#9E554F" stroke-width="1.2"/>
+<circle cx="968" cy="108" r="6.2" fill="#FFFFFF" stroke="#9E554F" stroke-width="2.1"/>
+<circle cx="968" cy="108" r="2.4" fill="#9E554F"/>
+<rect x="911.0" y="18" width="114" height="62" rx="3" fill="#F8EFEE" stroke="#9E554F" stroke-width="0.95"/>
+<text x="968.0" y="36" text-anchor="middle" font-size="10.0" font-weight="700" fill="#632924">Lab7</text>
+<text x="968.0" y="53" text-anchor="middle" font-size="7.6" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#3E4C5E">main · 12-17</text>
+<text x="968.0" y="69" text-anchor="middle" font-size="8.0" fill="#1B2430">F11 报告归档</text>
+<rect x="782.0" y="85.0" width="164.0" height="15.5" rx="2" fill="#EDF2F7" stroke="#4A6A88" stroke-width="0.65"/><text x="864.0" y="96.0" text-anchor="middle" font-size="7.4" font-weight="700" font-family='"Source Code Pro", "Cascadia Mono", "Consolas", monospace' fill="#203A52">tag: lab6-submit / lab1-6-final</text>
+<text x="520" y="206" text-anchor="middle" font-size="8.1" fill="#64748B">稳定内核锁定于 e150d45（44 次增量提交 · 20 个历史标签 + lab1-6-final · code/ 目录零改动导出 118 项纯源码 ZIP）</text>
+</svg>
